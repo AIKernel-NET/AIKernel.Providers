@@ -1,5 +1,9 @@
 # Local LLM Provider
 
+```shell
+dotnet add package AIKernel.Providers.LocalLlm --version 0.3.0
+```
+
 `chat.local` generates a reply using the AIKernel.Kernel CPU inference engine. The host supplies a registered checkpoint. The example uses Bonsai 1.7B Q1_0 GGUF. The provider opens the weights on the first valid request and reuses the model within that invoker. Use one invoker per registered model and dispose it at host shutdown.
 
 ```csharp
@@ -32,4 +36,4 @@ For local embeddings, register an embedding model with `AIKernel.Providers.Embed
 
 ## Using Qwen3-0.6B
 
-Set the same host path setting to `onnx/model.onnx` or `model.safetensors`. Keep the original tokenizer, configuration and external weights alongside the model. The built-in profiles pin ONNX to `onnx-community/Qwen3-0.6B-ONNX@79346d370dfae34801d26993fda9ae2372900fd0` (FP32 graph) and SafeTensors to `Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca`. Allow approximately 2.4 GB of temporary disk space per open session. For a sharded repack, supply the index path, its SHA-256 lock and an external profile through `RegisteredLocalLlmSettings.RegistrationFile`. See the Kernel guide `docs/local-model-registration-0.3.md` for the lock format. The request and response for `chat.local` are identical for all three formats.
+Set the same host path setting to `onnx/model.onnx` or `model.safetensors`. Keep the original tokenizer, configuration and external weights alongside the model. The built-in profiles pin ONNX to `onnx-community/Qwen3-0.6B-ONNX@79346d370dfae34801d26993fda9ae2372900fd0` (FP32 graph) and SafeTensors to `Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca`. Allow approximately 2.4 GB of temporary disk space per open session. For a sharded repack, supply the index path, its SHA-256 lock and an external profile through `RegisteredLocalLlmSettings.RegistrationFile`. See the Kernel guide [Model registration and migration](https://github.com/AIKernel-NET/AIKernel.Core/blob/1c179aa4e9899cc1d5b66edb487fb6444e2066fd/docs/local-model-registration-0.3.md) for the lock format. The request and response for `chat.local` are identical for all three formats.
