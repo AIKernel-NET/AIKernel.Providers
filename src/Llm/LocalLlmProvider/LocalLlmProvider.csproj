@@ -33,7 +33,7 @@ JA: ホストが登録したBonsaiとQwen3の重みをAIKernel.Kernelで実行�
 
   <ItemGroup>
     <None Remove="$(MSBuildProjectDirectory)/../../../README.md;$(MSBuildProjectDirectory)/../../../README-ja.md;$(MSBuildProjectDirectory)/../../../RELEASE_NOTES.md" />
-    <None Update="docs/RELEASE_NOTES.md" Pack="true" PackagePath="/" />
+    <None Update="docs/RELEASE_NOTES.md" Pack="true" PackagePath="RELEASE_NOTES.md" />
     <None Include="local-llm.provider.json" CopyToOutputDirectory="PreserveNewest" Pack="true" PackagePath="providers\" />
     <None Include="docs/README.md" Pack="true" PackagePath="LOCAL-LLM.md" />
     <None Include="docs/README-ja.md" Pack="true" PackagePath="LOCAL-LLM-ja.md" />
