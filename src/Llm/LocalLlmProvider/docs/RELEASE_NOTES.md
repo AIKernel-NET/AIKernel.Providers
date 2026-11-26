@@ -1,4 +1,4 @@
-# AIKernel.Providers.LocalLlm 0.3.0.1
+# AIKernel.Providers.LocalLlm 0.3.0
 
 The module pins AIKernel.Kernel 0.3.0 and uses its public registration API for Bonsai and Qwen3. Operation IDs are case-sensitive and capability lists are read-only.
 

@@ -14,24 +14,24 @@
     <PackageValidationBaselineVersion>0.1.6</PackageValidationBaselineVersion>
     <PackageReadmeFile>LOCAL-LLM.md</PackageReadmeFile>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
-    <PackageReleaseNotes>Pins AIKernel.Kernel 0.3.0 for registered Bonsai and Qwen3 chat. Capability lists are read-only and operation IDs are case-sensitive.</PackageReleaseNotes>
+    <PackageReleaseNotes>Uses the 0.3.0 Kernel, Core, Common and shared contracts for registered Bonsai and Qwen3 chat. Capability lists are read-only and operation IDs are case-sensitive.</PackageReleaseNotes>
     <Description>EN: Runs local chat with host-registered Bonsai and Qwen3 weights using AIKernel.Kernel.
 
 JA: ホストが登録したBonsaiとQwen3の重みをAIKernel.Kernelで実行するローカルチャットProviderです。</Description>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="AIKernel.Common" Version="[0.1.4]" />
-    <PackageReference Include="AIKernel.Core" Version="[0.1.4]" />
+    <PackageReference Include="AIKernel.Common" Version="[0.3.0]" />
+    <PackageReference Include="AIKernel.Core" Version="[0.3.0]" />
     <ProjectReference Include="$(AIKernelKernelSourceProject)" Condition="'$(AIKernelKernelSourceProject)' != ''" />
     <PackageReference Include="AIKernel.Kernel" Version="[0.3.0]" Condition="'$(AIKernelKernelSourceProject)' == ''" />
     <PackageReference Include="Roslynator.Analyzers" Version="[5.0.1]" PrivateAssets="all" />
     <None Update="bonsai-1.7b.json;qwen3-06b-*.json;dense-profile-v1.schema.json" Pack="true" PackagePath="profiles/" />
     <EmbeddedResource Include="qwen3-06b-*.json" LogicalName="AIKernel.LocalLlm.%(Filename)" />
     <EmbeddedResource Include="bonsai-1.7b.json" LogicalName="AIKernel.LocalLlm.BonsaiRegistration" />
-    <PackageReference Include="AIKernel.Abstractions" Version="0.1.4" />
-    <PackageReference Include="AIKernel.Dtos" Version="0.1.4" />
-    <PackageReference Include="AIKernel.Enums" Version="0.1.4" />
+    <PackageReference Include="AIKernel.Abstractions" Version="[0.3.0]" />
+    <PackageReference Include="AIKernel.Dtos" Version="[0.3.0]" />
+    <PackageReference Include="AIKernel.Enums" Version="[0.3.0]" />
   </ItemGroup>
 
   <ItemGroup>
