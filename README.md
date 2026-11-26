@@ -141,7 +141,7 @@ Providers that ship JSON manifests can be loaded dynamically from a host provide
 - `src/Chat/ChatHistoryProvider/chat-history.provider.json`
 - `src/Compute/CudaComputeProvider/cuda.provider.json`
 - `src/Pipeline/DynamicPipelineCompilerProvider/dynamic-pipeline.provider.json`
-- `src/Llm/LocalLlmProvider/local-llm.provider.json`
+- `src/Llm/LocalLlmProvider/local-llm.provider.json.in`
 - `src/Standard/AIKernel.Providers.Standard/standard.provider.json`
 
 The manifest records:

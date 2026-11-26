@@ -1,8 +1,11 @@
 # Local LLM Provider
 
 ```shell
-dotnet add package AIKernel.Providers.LocalLlm --version 0.3.0
+dotnet add package AIKernel.Providers.LocalLlm --version 0.3.0.1
 ```
+
+この版は **AIKernel.Kernel 0.3.0** を使用します。Bonsai の GGUF ファイル、登録済み Qwen3 の ONNX・SafeTensors ファイル、または分割版のインデックスを指定します。マニフェストの ID は `local-llm`、引数なし Provider の ID は `providers.local-llm` です。モデルパスの環境変数を読む入口は引数なしの Invoker です。初期化完了は Provider の状態を表し、モデル未設定時のチャットは `provider.model_not_registered` を返します。`cpu_backend` は生成時の CPU カーネルを表します。
+
 
 `chat.local` は AIKernel.Kernel のCPU推論エンジンで応答を生成します。ホストが登録済みのモデルを指定します。以下は Bonsai 1.7B Q1_0 GGUF を使う例です。最初の有効なリクエストで重みを開き、同じinvokerで再利用します。登録したモデルごとにinvokerを1つ保持し、ホスト終了時に破棄してください。
 

@@ -4,6 +4,8 @@
     <PackageId>AIKernel.Providers.LocalLlm</PackageId>
     <LocalLlmVersion>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../../../build/LocalLlm.version').Trim())</LocalLlmVersion>
     <PackageVersion>$(LocalLlmVersion)</PackageVersion>
+    <LocalLlmManifestDirectory>$(BaseIntermediateOutputPath)$(Configuration)/$(TargetFramework)/$(RuntimeIdentifier)</LocalLlmManifestDirectory>
+    <LocalLlmManifest>$(LocalLlmManifestDirectory)/local-llm.provider.json</LocalLlmManifest>
     <Version>$(PackageVersion)</Version>
     <AssemblyVersion>0.1.4.0</AssemblyVersion>
     <FileVersion>$(PackageVersion)</FileVersion>
@@ -12,7 +14,7 @@
     <PackageValidationBaselineVersion>0.1.6</PackageValidationBaselineVersion>
     <PackageReadmeFile>LOCAL-LLM.md</PackageReadmeFile>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
-    <PackageReleaseNotes>Supports registered Bonsai GGUF and pinned Qwen3-0.6B ONNX and SafeTensors checkpoints through chat.local.</PackageReleaseNotes>
+    <PackageReleaseNotes>Pins AIKernel.Kernel 0.3.0 for registered Bonsai and Qwen3 chat. Capability lists are read-only and operation IDs are case-sensitive.</PackageReleaseNotes>
     <Description>EN: Runs local chat with host-registered Bonsai and Qwen3 weights using AIKernel.Kernel.
 
 JA: ホストが登録したBonsaiとQwen3の重みをAIKernel.Kernelで実行するローカルチャットProviderです。</Description>
@@ -22,7 +24,7 @@ JA: ホストが登録したBonsaiとQwen3の重みをAIKernel.Kernelで実行�
     <PackageReference Include="AIKernel.Common" Version="[0.1.4]" />
     <PackageReference Include="AIKernel.Core" Version="[0.1.4]" />
     <ProjectReference Include="$(AIKernelKernelSourceProject)" Condition="'$(AIKernelKernelSourceProject)' != ''" />
-    <PackageReference Include="AIKernel.Kernel" Version="[$(PackageVersion)]" Condition="'$(AIKernelKernelSourceProject)' == ''" />
+    <PackageReference Include="AIKernel.Kernel" Version="[0.3.0]" Condition="'$(AIKernelKernelSourceProject)' == ''" />
     <PackageReference Include="Roslynator.Analyzers" Version="[5.0.1]" PrivateAssets="all" />
     <None Update="bonsai-1.7b.json;qwen3-06b-*.json;dense-profile-v1.schema.json" Pack="true" PackagePath="profiles/" />
     <EmbeddedResource Include="qwen3-06b-*.json" LogicalName="AIKernel.LocalLlm.%(Filename)" />
@@ -35,8 +37,20 @@ JA: ホストが登録したBonsaiとQwen3の重みをAIKernel.Kernelで実行�
   <ItemGroup>
     <None Remove="$(MSBuildProjectDirectory)/../../../README.md;$(MSBuildProjectDirectory)/../../../README-ja.md;$(MSBuildProjectDirectory)/../../../RELEASE_NOTES.md" />
     <None Update="docs/RELEASE_NOTES.md" Pack="true" PackagePath="RELEASE_NOTES.md" />
-    <None Include="local-llm.provider.json" CopyToOutputDirectory="PreserveNewest" Pack="true" PackagePath="providers\" />
+    <None Include="$(LocalLlmManifest)" Link="local-llm.provider.json" CopyToOutputDirectory="PreserveNewest" Pack="true" PackagePath="providers\" />
     <None Include="docs/README.md" Pack="true" PackagePath="LOCAL-LLM.md" />
     <None Include="docs/README-ja.md" Pack="true" PackagePath="LOCAL-LLM-ja.md" />
   </ItemGroup>
+  <Target Name="RequireReleasedLocalLlmKernel" BeforeTargets="GenerateNuspec" Condition="'$(AIKernelKernelSourceProject)' != ''">
+    <Error Text="Pack LocalLlm against its exact AIKernel.Kernel package reference. Clear AIKernelKernelSourceProject." />
+  </Target>
+  <Target Name="GenerateLocalLlmManifest" BeforeTargets="PrepareForBuild;GetCopyToOutputDirectoryItems;GenerateNuspec">
+    <MakeDir Directories="$(LocalLlmManifestDirectory)" />
+    <WriteLinesToFile File="$(LocalLlmManifest)"
+                      Lines="$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/local-llm.provider.json.in').Replace('__PACKAGE_VERSION__', '$(PackageVersion)'))"
+                      Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <FileWrites Include="$(LocalLlmManifest)" />
+    </ItemGroup>
+  </Target>
 </Project>

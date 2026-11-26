@@ -13,7 +13,7 @@ MODULE_VERSIONS = {
     "AIKernel.Providers.Image": {"0.2.0", "0.3.0"},
     "AIKernel.Providers.Flux": {"0.1.5"},
     "AIKernel.Providers.Flux.Cuda": {"0.1.5"},
-    "AIKernel.Providers.LocalLlm": {"0.1.5", "0.1.6", "0.3.0"},
+    "AIKernel.Providers.LocalLlm": {"0.1.5", "0.1.6", "0.3.0", "0.3.0.1"},
 }
 
 

@@ -1,9 +1,5 @@
-# Local model packages 0.3.0
+# AIKernel.Providers.LocalLlm 0.3.0.1
 
-0.3.0 pairs the registered-model Kernel with chat.local and preserves the 0.1.6 consumer API. The 0.2 line was skipped after Provider module revisions had advanced the third version component inconsistently. The new line gives these two packages a common version.
+The module pins AIKernel.Kernel 0.3.0 and uses its public registration API for Bonsai and Qwen3. Operation IDs are case-sensitive and capability lists are read-only.
 
-0.3.0 では登録モデル用 Kernel と chat.local の版を揃え、0.1.6 の呼び出し方法を引き継ぎます。以前の Provider 個別改訂で第 3 要素を進める版付けの誤りがあったため、0.2 系を飛ばして 0.3 系に揃えました。
-
-## Preparing a release
-
-Set the version in the Provider manifest. Run `python tools/sync_local_llm_version.py --core ../AIKernel.Core --write` to update both checkouts, then repeat without `--write` to verify the package metadata and documentation before packing. Build Kernel with `-p:UseReleasedCore=true` and its release CPU/CUDA native artifacts for both platforms. Restore LocalLlm against that Kernel package.
+AIKernel.Kernel 0.3.0 を固定参照し、公開された登録APIで Bonsai と Qwen3 を呼び出します。操作IDは大文字・小文字を区別し、能力一覧は読み取り専用です。

@@ -1,8 +1,11 @@
 # Local LLM Provider
 
 ```shell
-dotnet add package AIKernel.Providers.LocalLlm --version 0.3.0
+dotnet add package AIKernel.Providers.LocalLlm --version 0.3.0.1
 ```
+
+This revision runs against **AIKernel.Kernel 0.3.0**. It accepts the Bonsai GGUF file, the pinned Qwen3 ONNX or SafeTensors file, or a registered shard index. The manifest ID is `local-llm`. A parameterless Provider uses `providers.local-llm`. Only the parameterless invoker reads the model-path environment variable. Initialization reports the Provider lifecycle; an unconfigured chat returns `provider.model_not_registered`. The `cpu_backend` field reports the CPU kernel used for generation.
+
 
 `chat.local` generates a reply using the AIKernel.Kernel CPU inference engine. The host supplies a registered checkpoint. The example uses Bonsai 1.7B Q1_0 GGUF. The provider opens the weights on the first valid request and reuses the model within that invoker. Use one invoker per registered model and dispose it at host shutdown.
 

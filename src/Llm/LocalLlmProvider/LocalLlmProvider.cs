@@ -115,17 +115,20 @@ internal sealed class LocalLlmProviderCapabilities : IProviderCapabilities
         "text"
     ];
 
+    private static readonly IReadOnlyList<string> OperationView = [.. Operations];
+    private static readonly IReadOnlyList<string> DataTypeView = [.. DataTypes];
+
     /// <summary>
     /// [EN] Provides the SupportedOperations public provider contract surface.
     /// [JA] SupportedOperations の public provider contract surface を提供します。
     /// </summary>
-    public IReadOnlyList<string> SupportedOperations => Operations;
+    public IReadOnlyList<string> SupportedOperations => OperationView;
 
     /// <summary>
     /// [EN] Provides the SupportedDataTypes public provider contract surface.
     /// [JA] SupportedDataTypes の public provider contract surface を提供します。
     /// </summary>
-    public IReadOnlyList<string> SupportedDataTypes => DataTypes;
+    public IReadOnlyList<string> SupportedDataTypes => DataTypeView;
 
     /// <summary>
     /// [EN] Provides the MaxConcurrentConnections public provider contract surface.
@@ -164,7 +167,7 @@ internal sealed class LocalLlmProviderCapabilities : IProviderCapabilities
     /// [JA] SupportsOperation の public provider contract surface を提供します。
     /// </summary>
     public bool SupportsOperation(string operation)
-        => Operations.Contains(operation, StringComparer.OrdinalIgnoreCase);
+        => Operations.Contains(operation, StringComparer.Ordinal);
 
     /// <summary>
     /// [EN] Provides the SupportsDataType public provider contract surface.

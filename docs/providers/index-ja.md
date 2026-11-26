@@ -217,7 +217,7 @@ registration に参加できるようにします。
 
 Manifest:
 
-- `src/Llm/LocalLlmProvider/local-llm.provider.json`
+- `src/Llm/LocalLlmProvider/local-llm.provider.json.in`
 
 ## AIKernel.Providers.MicrosoftAI
 
