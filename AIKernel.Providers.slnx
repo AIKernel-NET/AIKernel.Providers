@@ -15,6 +15,7 @@
   <Folder Name="/src/Audio/">
     <Project Path="src/Audio/AIKernel.Providers.Audio/AIKernel.Providers.Audio.csproj" />
     <Project Path="src/Audio/AIKernel.Providers.Tts/AIKernel.Providers.Tts.csproj" />
+    <Project Path="src/Audio/AIKernel.Providers.Svs/AIKernel.Providers.Svs.csproj" />
     <Project Path="src/Audio/AIKernel.Providers.Stt/AIKernel.Providers.Stt.csproj" />
   </Folder>
   <Folder Name="/src/Chat/">
@@ -62,6 +63,7 @@
   <Folder Name="/tests/Audio/">
     <Project Path="tests/Audio/AIKernel.Providers.Audio.Tests/AIKernel.Providers.Audio.Tests.csproj" />
     <Project Path="tests/Audio/AIKernel.Providers.Tts.Tests/AIKernel.Providers.Tts.Tests.csproj" />
+    <Project Path="tests/Audio/AIKernel.Providers.Svs.Tests/AIKernel.Providers.Svs.Tests.csproj" />
   </Folder>
   <Folder Name="/tests/Chat/">
     <Project Path="tests/Chat/ChatOpenAIProvider.Tests/ChatOpenAIProvider.Tests.csproj" />

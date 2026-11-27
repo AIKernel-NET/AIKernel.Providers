@@ -1,6 +1,6 @@
 # 出典付きローカル文書検索
 
-`AIKernel.Providers.DocumentSearch` はAIKernel 0.1.4の `IRagSearchProvider` を実装します。ホスト指定フォルダー内のUTF-8の `.md`、`.markdown`、`.txt` をCPUでキーワード検索します。埋め込みによる意味検索は今回の対象外です。
+`AIKernel.Providers.DocumentSearch` はAIKernel 0.3.0の `IRagSearchProvider` を実装します。ホスト指定フォルダー内のUTF-8の `.md`、`.markdown`、`.txt` をCPUでキーワード検索します。公開範囲を指定し、埋め込み・グラフ・再順位付けを組み合わせる方法は[公開範囲付き検索](SCOPED-SEARCH.md)を参照してください。
 
 ```csharp
 using AIKernel.Abstractions.Providers;
@@ -25,3 +25,5 @@ foreach (var hit in hits)
 ## CTGへ根拠を渡す
 
 ホストが `Source` と `document_sha256` を承認済みの文書版と照合し、確認した `RawData` をホスト定義のキーで `CouncilEvaluationRequest.InputFacts` に入れます。提案本文は別の引数で渡し、参照先とハッシュは監査用に保管します。必要な根拠が欠けている場合は、そのキーを `BonsaiCtgEvidenceRequirements` の `Unavailable` とします。`RelevanceScore` は検索語の一致率です。
+
+[Published-scope retrieval / 番組・人物・公開版の指定](SCOPED-SEARCH.md)

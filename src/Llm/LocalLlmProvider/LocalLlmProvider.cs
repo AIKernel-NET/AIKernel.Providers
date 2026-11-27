@@ -1,3 +1,4 @@
+using AIKernel.Kernel.Inference;
 using AIKernel.Abstractions.Models;
 using AIKernel.Abstractions.Providers;
 using AIKernel.Common.Results;
@@ -14,9 +15,8 @@ namespace AIKernel.Providers.LocalLlm;
 public sealed class LocalLlmProvider(
     LocalLlmSettings settings) : IProvider
 {
-    private static readonly LocalLlmProviderCapabilities Capabilities = new();
-    private readonly LocalLlmSettings _settings = settings ?? throw new ArgumentNullException(nameof(settings));
-    private volatile bool _initialized;
+    internal readonly IDenseRegistrationLease Registration = LocalModelReader.Bind(settings);
+    internal readonly LocalLlmSettings _settings = settings;
 
     /// <summary>
     /// [EN] Initializes the provider with default settings for dynamic loading.
@@ -49,31 +49,29 @@ public sealed class LocalLlmProvider(
     /// [EN] Provides the GetCapabilities provider contract member.
     /// [JA] GetCapabilities の provider contract member を提供します。
     /// </summary>
-    public IProviderCapabilities GetCapabilities() => Capabilities;
+    public IProviderCapabilities GetCapabilities() => LocalLlmProviderCapabilities.Instance;
 
     /// <summary>
     /// [EN] Provides the IsAvailableAsync provider contract member.
     /// [JA] IsAvailableAsync の provider contract member を提供します。
     /// </summary>
-    public Task<bool> IsAvailableAsync() => Task.FromResult(_initialized);
+    public Task<bool> IsAvailableAsync() => Registration.IsAvailableAsync();
 
     /// <summary>
     /// [EN] Provides the InitializeAsync provider contract member.
     /// [JA] InitializeAsync の provider contract member を提供します。
     /// </summary>
-    public Task InitializeAsync()
-    {
-        _initialized = true;
-        return Task.CompletedTask;
-    }
+    public Task InitializeAsync() => SetRegistrationActive(true);
 
     /// <summary>
     /// [EN] Provides the ShutdownAsync provider contract member.
     /// [JA] ShutdownAsync の provider contract member を提供します。
     /// </summary>
-    public Task ShutdownAsync()
+    public Task ShutdownAsync() => SetRegistrationActive(false);
+
+    private Task SetRegistrationActive(bool active)
     {
-        _initialized = false;
+        Registration.SetActive(active);
         return Task.CompletedTask;
     }
 
@@ -81,12 +79,7 @@ public sealed class LocalLlmProvider(
     /// [EN] Provides the GetHealthAsync provider contract member.
     /// [JA] GetHealthAsync の provider contract member を提供します。
     /// </summary>
-    public Task<ProviderHealthStatus> GetHealthAsync()
-        => Task.FromResult(new ProviderHealthStatus(
-            _initialized,
-            MonadicDecision.SelectText(_initialized, "Provider is not initialized.", "Provider initialized."),
-            DateTime.UtcNow,
-            0));
+    public Task<ProviderHealthStatus> GetHealthAsync() => LocalRegistrationHealth.Snapshot(Registration.Initialized);
 
     /// <summary>
     /// [EN] Creates a provider capability descriptor from the current settings.
@@ -100,7 +93,14 @@ public sealed class LocalLlmProvider(
                 _settings.ToMetadata()));
 
     /// <summary>Creates a disposable chat invoker using this provider's host settings.</summary>
-    public LocalLlmInvoker CreateInvoker() => new(_settings);
+    public LocalLlmInvoker CreateInvoker() => new(this);
+}
+
+internal static class LocalRegistrationHealth
+{
+    internal static Task<ProviderHealthStatus> Snapshot(bool initialized) =>
+        Task.FromResult(new ProviderHealthStatus(initialized,
+            MonadicDecision.SelectText(initialized, "Provider is not initialized.", "Provider initialized."), DateTime.UtcNow, 0));
 }
 
 internal sealed class LocalLlmProviderCapabilities : IProviderCapabilities
@@ -117,6 +117,7 @@ internal sealed class LocalLlmProviderCapabilities : IProviderCapabilities
 
     private static readonly IReadOnlyList<string> OperationView = [.. Operations];
     private static readonly IReadOnlyList<string> DataTypeView = [.. DataTypes];
+    internal static readonly LocalLlmProviderCapabilities Instance = new();
 
     /// <summary>
     /// [EN] Provides the SupportedOperations public provider contract surface.

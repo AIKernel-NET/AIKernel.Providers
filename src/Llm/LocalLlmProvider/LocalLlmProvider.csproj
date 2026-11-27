@@ -14,10 +14,10 @@
     <PackageValidationBaselineVersion>0.1.6</PackageValidationBaselineVersion>
     <PackageReadmeFile>LOCAL-LLM.md</PackageReadmeFile>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
-    <PackageReleaseNotes>Uses the 0.3.0 Kernel, Core, Common and shared contracts for registered Bonsai and Qwen3 chat. Capability lists are read-only and operation IDs are case-sensitive.</PackageReleaseNotes>
-    <Description>EN: Runs local chat with host-registered Bonsai and Qwen3 weights using AIKernel.Kernel.
+    <PackageReleaseNotes>Uses the 0.3.0 Kernel, Core, Common and shared contracts for registered Bonsai, Qwen3 and SmolLM2 chat. Capability lists are read-only and operation IDs are case-sensitive.</PackageReleaseNotes>
+    <Description>EN: Runs local chat with host-registered Bonsai, Qwen3 and SmolLM2 weights using AIKernel.Kernel.
 
-JA: ホストが登録したBonsaiとQwen3の重みをAIKernel.Kernelで実行するローカルチャットProviderです。</Description>
+JA: ホストが登録したBonsai、Qwen3、SmolLM2の重みをAIKernel.Kernelで実行するローカルチャットProviderです。</Description>
   </PropertyGroup>
 
   <ItemGroup>

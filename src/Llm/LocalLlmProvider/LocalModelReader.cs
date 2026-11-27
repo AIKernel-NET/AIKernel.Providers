@@ -2,21 +2,22 @@ using AIKernel.Kernel.Inference;
 
 namespace AIKernel.Providers.LocalLlm;
 
+/// <summary>Binds the configured model path and optional profile to a Kernel registration lease.</summary>
 internal static class LocalModelReader
 {
-    internal static DenseModelSession Open(string path, LocalLlmSettings settings, CancellationToken cancellation)
+    internal static IDenseRegistrationLease Bind(LocalLlmSettings settings)
     {
-        var options = settings as RegisteredLocalLlmSettings;
-        var registration = ReadForModel(path, options?.RegistrationFile);
-        var model = registration.OpenSession(path, settings.CpuThreads, settings.ContextTokens, options?.WeightMemory);
-        if (cancellation.IsCancellationRequested)
+        ArgumentNullException.ThrowIfNull(settings);
+        string? profile = null;
+        GgufMemoryOptions? memory = null;
+        if (settings is RegisteredLocalLlmSettings registered)
         {
-            model.Dispose();
-            cancellation.ThrowIfCancellationRequested();
+            profile = registered.RegistrationFile;
+            memory = registered.WeightMemory;
         }
-        return model;
+        return IDenseRegistrationLease.Create(settings.BonsaiModelPath, profile, settings.CpuThreads, settings.ContextTokens, memory);
     }
 
-    private static DenseModelRegistration ReadForModel(string model, string? profile) =>
-        LocalRegistrationSource.Read(model, profile);
+    internal static DenseModelSession Open(string path, LocalLlmSettings settings, CancellationToken cancellation)
+        => Bind(settings with { BonsaiModelPath = path }).Open(cancellation);
 }

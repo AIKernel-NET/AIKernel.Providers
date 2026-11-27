@@ -17,10 +17,8 @@ internal static class LocalRegistrationSource
 
     private static DenseModelRegistration ReadRegistration(string? path, string id, string resource)
     {
-        using var reader = path is null
-            ? new StreamReader(System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream(resource)!)
-            : File.OpenText(path);
-        if (reader.BaseStream.Length > 64 * 1024) throw new InvalidDataException("The model registration exceeds 64 KiB.");
-        return DenseModelRegistration.Parse(reader.ReadToEnd(), id);
+        const string sizeError = "The model registration exceeds 64 KiB.";
+        if (path is not null) return DenseProfilePin.ReadFile(path, id, sizeError);
+        return DenseProfilePin.Read(System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream(resource)!, id, sizeError);
     }
 }

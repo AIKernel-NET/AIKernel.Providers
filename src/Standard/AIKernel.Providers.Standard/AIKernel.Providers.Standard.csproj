@@ -1,5 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <PackageVersion>0.3.0</PackageVersion>
+    <Version>$(PackageVersion)</Version>
+    <FileVersion>0.3.0.0</FileVersion>
+    <InformationalVersion>$(PackageVersion)</InformationalVersion>
     <Title>AIKernel.Providers.Standard</Title>
     <PackageId>AIKernel.Providers.Standard</PackageId>
     <Description>EN: Official AIKernel.NET standard OS driver providers for compute, file system, logging, process supervision, event bus, network, scheduling, and profiling.
@@ -8,11 +12,11 @@ JA: compute、file system、logging、process supervision、event bus、network�
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="AIKernel.Core" Version="[$(AIKernelCorePackageVersion)]" />
-    <PackageReference Include="AIKernel.Common" Version="[$(AIKernelCorePackageVersion)]" />
-    <PackageReference Include="AIKernel.Abstractions" Version="$(AIKernelPackageVersion)" />
-    <PackageReference Include="AIKernel.Dtos" Version="$(AIKernelPackageVersion)" />
-    <PackageReference Include="AIKernel.Enums" Version="$(AIKernelPackageVersion)" />
+    <PackageReference Include="AIKernel.Core" Version="[0.3.0]" />
+    <PackageReference Include="AIKernel.Common" Version="[0.3.0]" />
+    <PackageReference Include="AIKernel.Abstractions" Version="[0.3.0]" />
+    <PackageReference Include="AIKernel.Dtos" Version="[0.3.0]" />
+    <PackageReference Include="AIKernel.Enums" Version="[0.3.0]" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.8" />
   </ItemGroup>
 

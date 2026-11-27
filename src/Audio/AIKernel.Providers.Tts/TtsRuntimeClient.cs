@@ -23,11 +23,11 @@ internal static class TtsRuntimeClient
         => Client.GetAsync(new Uri(address, "health"), HttpCompletionOption.ResponseHeadersRead, cancellationToken);
 
     internal static async Task<HttpResponseMessage> SynthesizeAsync(
-        Uri address, TtsRuntimeRequest payload, CancellationToken cancellationToken)
+        Uri address, TtsRenderRequest payload, CancellationToken cancellationToken)
     {
         using var request = new HttpRequestMessage(HttpMethod.Post, new Uri(address, "synthesize"))
         {
-            Content = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(payload, TtsJsonContext.Default.TtsRuntimeRequest))
+            Content = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(payload, TtsJsonContext.Default.TtsRenderRequest))
         };
         request.Content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
         return await Client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
@@ -77,11 +77,7 @@ internal static class TtsRuntimeClient
     }
 }
 
-internal sealed record TtsRuntimeRequest(string Text, string Language, string Voice, double Speed);
-
-internal sealed record TtsRuntimeHealth(string? Engine, string[]? Languages, string[]? Voices);
-
-[JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]
-[JsonSerializable(typeof(TtsRuntimeRequest))]
+[JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.SnakeCaseLower, DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull)]
+[JsonSerializable(typeof(TtsRenderRequest))]
 [JsonSerializable(typeof(TtsRuntimeHealth))]
 internal sealed partial class TtsJsonContext : JsonSerializerContext;

@@ -1,6 +1,6 @@
 # AIKernel.Providers.Tts
 
-Connect a user-provisioned text-to-speech engine to AIKernel 0.1.4 on .NET 10. The NuGet package includes the managed adapter, capability manifest, settings example and a loopback HTTP sample for Kokoro-82M. Provision the engine, model, voice files and device separately.
+Connect a user-provisioned text-to-speech engine to AIKernel 0.3.0 on .NET 10. The NuGet package includes the managed adapter, capability manifest, settings example and a loopback HTTP sample for Kokoro-82M. Provision the engine, model, voice files and device separately.
 
 ## Register and call
 
@@ -74,3 +74,11 @@ $env:CUDA_VISIBLE_DEVICES = 'GPU-00000000-0000-0000-0000-000000000000'
 ```
 
 Confirm the startup provider list, run the same text with `af_heart` and `af_bella`, then stop the sample with Ctrl+C and inspect the ONNX Runtime profile for `CUDAExecutionProvider` node events. Record the selected GPU UUID, provider counts, WAV format and SHA-256. Auxiliary operations may use the CPU. The sample binds to 127.0.0.1 and is intended for a trusted local client. Device allocation and runtime licensing belong to the deployment. [Kokoro model card](https://huggingface.co/hexgrad/Kokoro-82M) · [ONNX Runtime CUDA settings](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html)
+
+## Runtime selection (0.3.0)
+
+Kokoro advertises the loaded model and voice-bank SHA-256 revisions at `GET /health`. Use its `model_revision` and `preset_revision` with the IDs below. A runtime may advertise `dictionary_revision` when it has a configured dictionary. Legacy v1 receives only the original four fields. Missing provenance is returned as `unknown`. Read the actual engine, revision and fallback metadata before caching a take.
+
+```json
+{"text":"Welcome home.","voice":"af_heart","model_id":"kokoro-82m","model_revision":"<model SHA-256>","preset_id":"af_heart","preset_revision":"<voice-bank SHA-256>","fallback_policy":"forbid"}
+```

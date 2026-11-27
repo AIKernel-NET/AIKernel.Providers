@@ -1,6 +1,6 @@
 # Local document search
 
-`AIKernel.Providers.DocumentSearch` implements `IRagSearchProvider` from AIKernel 0.1.4. It searches UTF-8 `.md`, `.markdown` and `.txt` files under a host-selected directory on the CPU. It uses keyword matching. Embedding-based semantic search is outside this release.
+`AIKernel.Providers.DocumentSearch` implements `IRagSearchProvider` from AIKernel 0.3.0. It searches UTF-8 `.md`, `.markdown` and `.txt` files under a host-selected directory on the CPU. It uses keyword matching. For publication-scoped searches with optional embedding, graph and reranking stages, see [Scoped search](SCOPED-SEARCH.md).
 
 ```csharp
 using AIKernel.Abstractions.Providers;
@@ -23,3 +23,5 @@ Matching is case- and width-insensitive. ASCII words match at word boundaries an
 The defaults inspect at most 2,048 entries and read at most 256 documents, 1 MiB per document, and 16 MiB in total. Settings also limit query length, excerpt length, and the requested result count. A search scans the current corpus and returns an empty list when no line matches. Invalid queries, unreadable corpora, invalid UTF-8, and exceeded limits fail the entire search. Cancellation raises `OperationCanceledException`. Hidden entries and symbolic links or reparse points inside the corpus are skipped. Configure a dedicated directory containing files controlled by the host operator.
 
 For CTG, the host can compare the returned source and document digest with an approved revision, then put `hit.RawData` under a host-owned key in `CouncilEvaluationRequest.InputFacts`. Keep the proposal in its own argument and retain the source fields and digest with the audit record. Mark missing or unapproved evidence as `Unavailable` in `BonsaiCtgEvidenceRequirements`. The retrieval score measures keyword coverage only.
+
+[Published-scope retrieval / 番組・人物・公開版の指定](SCOPED-SEARCH.md)

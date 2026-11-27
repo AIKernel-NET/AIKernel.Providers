@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../../../src/Retrieval/AIKernel.Providers.DocumentSearch/AIKernel.Providers.DocumentSearch.csproj" />
+    <PackageReference Include="AIKernel.Providers.Embedding" Version="[0.3.0]" />
+    <PackageReference Include="AIKernel.Providers.Reranker" Version="[0.3.0]" />
+    <Reference Include="TheoriaCast.Broadcast" HintPath="$(BroadcastAssembly)" />
+  </ItemGroup>
+</Project>

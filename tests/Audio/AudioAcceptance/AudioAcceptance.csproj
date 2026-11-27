@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><IsPackable>false</IsPackable></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/Audio/AIKernel.Providers.Tts/AIKernel.Providers.Tts.csproj" />
+    <ProjectReference Include="../../../src/Audio/AIKernel.Providers.Svs/AIKernel.Providers.Svs.csproj" />
+  </ItemGroup>
+</Project>
