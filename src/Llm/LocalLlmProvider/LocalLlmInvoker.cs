@@ -86,7 +86,7 @@ public sealed class LocalLlmInvoker : ICapabilityModuleInvoker, IDisposable
             CpuGeneration generation;
             try
             {
-                generation = await _model.GenerateForProviderAsync(_settings.ProviderId, _settings.SystemPrompt, prompt, maxNewTokens, cancellationToken)
+                generation = await _mount.GenerateAsync(_model, _settings.ProviderId, _settings.SystemPrompt, prompt, maxNewTokens, cancellationToken)
                     .ConfigureAwait(false);
             }
             catch (ArgumentException)
