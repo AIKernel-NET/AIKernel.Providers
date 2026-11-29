@@ -1,0 +1,1 @@
+{"providerId":"svs","name":"Singing Voice Synthesis","version":"0.3.0","assembly":"AIKernel.Providers.Svs.dll","capabilities":["svs.synthesize"],"metadata":{"providerType":"AIKernel.Providers.Svs.SvsProvider","invokerType":"AIKernel.Providers.Svs.SvsProvider","format":"PCM24 WAV","activation":"host-configured"}}

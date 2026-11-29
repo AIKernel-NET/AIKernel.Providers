@@ -1,0 +1,14 @@
+{
+  "artifactDirectory": "/var/lib/aikernel/private/singing",
+  "timeout": "00:05:00",
+  "artifactLifetime": "01:00:00",
+  "singers": [{
+    "id": "ritsu-diffsinger-expression-v1",
+    "revision": "1.0.1-expression-v1",
+    "bankDirectory": "/opt/voices/ritsu-expression",
+    "manifestSha256": "<trusted SHA-256 of conversion.json>",
+    "developmentApproved": false,
+    "commercialApproved": false,
+    "licenseRecord": "/opt/voices/approvals/ritsu-expression.json"
+  }]
+}

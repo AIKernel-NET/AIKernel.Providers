@@ -1,0 +1,1 @@
+DiffSinger score renderer modules and the acceptance MusicXML originate in TheoriaCast.Music, distributed under Apache License 2.0. See the package LICENSE. No voice or model weights are included.
