@@ -10,8 +10,8 @@
     <PackageValidationBaselineVersion />
     <PackageReadmeFile>TTS.md</PackageReadmeFile>
     <PackageTags>aikernel;provider;tts;kokoro;audio;wav</PackageTags>
-    <Description>AIKernel 0.1.4 capability adapter for an externally provisioned text-to-speech engine.</Description>
-    <PackageReleaseNotes>Uses the pinned AIKernel 0.3.0 dependency set. Initial TTS synthesis capability with a Kokoro-82M HTTP adapter.</PackageReleaseNotes>
+    <Description>AIKernel 0.3.0 capability adapter for an externally provisioned text-to-speech engine.</Description>
+    <PackageReleaseNotes>Uses the pinned AIKernel 0.3.0 dependency set. Adds revision selection, verified synthesis provenance and pluggable engines.</PackageReleaseNotes>
     <TtsContractPackageVersion Condition="'$(TtsContractPackageVersion)' == ''">[0.3.0]</TtsContractPackageVersion>
   </PropertyGroup>
   <ItemGroup>

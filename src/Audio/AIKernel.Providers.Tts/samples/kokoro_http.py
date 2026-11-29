@@ -1,6 +1,7 @@
 """Loopback HTTP adapter for a user-provisioned Kokoro ONNX runtime."""
 
 import argparse
+import hashlib
 import io
 import json
 import math
@@ -40,6 +41,12 @@ def main():
         providers.insert(0, ("CUDAExecutionProvider", {
             "device_id": 0, "cudnn_conv_algo_search": "DEFAULT",
         }))
+    def revision(path):
+        with open(path, "rb") as source:
+            return hashlib.file_digest(source, "sha256").hexdigest()
+
+    model_revision = revision(settings.model)
+    voices_revision = revision(settings.voices)
     session = ort.InferenceSession(settings.model, sess_options=options, providers=providers)
     if settings.cuda and session.get_providers()[0] != "CUDAExecutionProvider":
         raise RuntimeError("CUDA was requested and did not initialize.")
@@ -47,7 +54,10 @@ def main():
     synth = Kokoro.from_session(session, settings.voices)
     voices = sorted(voice for voice in synth.get_voices() if voice.startswith(("af_", "am_")))
     engine = "kokoro-82m"
-    health = json.dumps({"engine": engine, "languages": ["en-US"], "voices": voices}).encode()
+    features = ["model_id", "model_revision", "preset_id", "preset_revision", "fallback_policy"]
+    health = json.dumps({"engine": engine, "languages": ["en-US"], "voices": voices,
+                         "features": features, "model_id": engine, "model_revision": model_revision,
+                         "preset_revision": voices_revision}).encode()
     synthesis_lock = threading.Lock()
 
     class Handler(BaseHTTPRequestHandler):
@@ -115,6 +125,17 @@ def main():
             if voice not in voices:
                 self.respond(422, X_Tts_Error="unsupported_voice")
                 return
+            if "dictionary_revision" in data:
+                self.respond(422, X_Tts_Error="selection_unsupported")
+                return
+            actual = {"model_id": engine, "model_revision": model_revision,
+                      "preset_id": voice, "preset_revision": voices_revision}
+            if any(key in data and data[key] != val for key, val in actual.items()):
+                self.respond(422, X_Tts_Error="revision_not_found")
+                return
+            if data.get("fallback_policy", "forbid") not in ("allow", "forbid"):
+                self.respond(400)
+                return
             if not synthesis_lock.acquire(blocking=False):
                 self.respond(503)
                 return
@@ -129,7 +150,9 @@ def main():
                 return
             finally:
                 synthesis_lock.release()
-            self.respond(200, audio, Content_Type="audio/wav", X_Tts_Engine=engine, X_Tts_Voice=voice)
+            self.respond(200, audio, Content_Type="audio/wav", X_Tts_Engine=engine, X_Tts_Voice=voice,
+                         X_Tts_Model_Id=engine, X_Tts_Model_Revision=model_revision,
+                         X_Tts_Preset_Id=voice, X_Tts_Preset_Revision=voices_revision, X_Tts_Used_Fallback="false")
 
     with ThreadingHTTPServer(("127.0.0.1", settings.port), Handler) as server:
         print(f"Ready on http://127.0.0.1:{server.server_port}/ with {session.get_providers()}", flush=True)
