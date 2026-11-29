@@ -1,5 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <PackageVersion>0.3.0</PackageVersion>
+    <Version>$(PackageVersion)</Version>
+    <FileVersion>0.3.0.0</FileVersion>
+    <InformationalVersion>$(PackageVersion)</InformationalVersion>
+    <DistributedContractVersion>[0.3.0]</DistributedContractVersion>
+    <PackageReleaseNotes>Uses the pinned AIKernel 0.3.0 dependency set.</PackageReleaseNotes>
     <Title>AIKernel.Providers.Council</Title>
     <PackageId>AIKernel.Providers.Council</PackageId>
     <Description>EN: Council semantic evaluation provider contracts and minimal runtime-configurable providers for AIKernel CTG orchestration.
@@ -12,7 +18,8 @@ JA: AIKernel CTG orchestration 向けの Council semantic evaluation Provider co
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\ProviderSubstrate\AIKernel.Providers.Substrate\AIKernel.Providers.Substrate.csproj" />
+    <ProjectReference Condition="'$(UseLocalPackageVersion)' == 'true'" Include="..\..\ProviderSubstrate\AIKernel.Providers.Substrate\AIKernel.Providers.Substrate.csproj" />
+    <PackageReference Condition="'$(UseLocalPackageVersion)' != 'true'" Include="AIKernel.Providers.Substrate" Version="[0.3.0]" />
   </ItemGroup>
 
   <ItemGroup>
