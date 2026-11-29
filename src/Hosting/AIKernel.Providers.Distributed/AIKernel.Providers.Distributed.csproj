@@ -2,8 +2,12 @@
   <PropertyGroup>
     <PackageId>AIKernel.Providers.Distributed</PackageId>
     <Description>Authenticated HTTP and MCP application hosting and multi-server connections for AIKernel.</Description>
-    <PackageVersion>0.1.4</PackageVersion>
-    <PackageValidationBaselineVersion></PackageValidationBaselineVersion>
+    <PackageVersion>0.3.1</PackageVersion>
+    <Version>$(PackageVersion)</Version>
+    <FileVersion>0.3.1.0</FileVersion>
+    <InformationalVersion>$(PackageVersion)</InformationalVersion>
+    <DistributedContractVersion>[0.3.0]</DistributedContractVersion>
+    <PackageValidationBaselineVersion>0.1.4</PackageValidationBaselineVersion>
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
