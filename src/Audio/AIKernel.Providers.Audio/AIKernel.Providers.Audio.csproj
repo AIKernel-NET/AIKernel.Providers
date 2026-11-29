@@ -1,5 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <PackageVersion>0.3.0</PackageVersion>
+    <Version>$(PackageVersion)</Version>
+    <FileVersion>0.3.0.0</FileVersion>
+    <InformationalVersion>$(PackageVersion)</InformationalVersion>
+    <PackageReleaseNotes>Uses the pinned AIKernel 0.3.0 dependency set.</PackageReleaseNotes>
     <Title>AIKernel.Providers.Audio</Title>
     <PackageId>AIKernel.Providers.Audio</PackageId>
     <Description>EN: Pure managed audio provider substrate with format validation, capability descriptors, and backend-independent base classes.
@@ -12,6 +17,7 @@ JA: format validation、capability descriptor、backend 非依存 base class を
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\ProviderSubstrate\AIKernel.Providers.Substrate\AIKernel.Providers.Substrate.csproj" />
+    <ProjectReference Condition="'$(UseLocalPackageVersion)' == 'true'" Include="..\..\ProviderSubstrate\AIKernel.Providers.Substrate\AIKernel.Providers.Substrate.csproj" />
+    <PackageReference Condition="'$(UseLocalPackageVersion)' != 'true'" Include="AIKernel.Providers.Substrate" Version="[0.3.0]" />
   </ItemGroup>
 </Project>
