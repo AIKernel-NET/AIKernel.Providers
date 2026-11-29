@@ -45,6 +45,8 @@ public sealed class LocalLlmProviderContractTests
         });
 
         Assert.False(await provider.IsAvailableAsync());
+        await provider.ShutdownAsync();
+        await provider.InitializeAsync();
         await provider.InitializeAsync();
 
         Assert.True(await provider.IsAvailableAsync());
@@ -55,6 +57,23 @@ public sealed class LocalLlmProviderContractTests
 
         await provider.ShutdownAsync();
         Assert.False(await provider.IsAvailableAsync());
+        Assert.False((await provider.GetHealthAsync()).IsHealthy);
+        await provider.ShutdownAsync();
+        await provider.InitializeAsync();
+        Assert.True((await provider.GetHealthAsync()).IsHealthy);
+        await provider.ShutdownAsync();
+    }
+
+    [Fact]
+    public async Task MissingModelFailsInitializationSynchronouslyAndLeavesRegistrationInactive()
+    {
+        var provider = new global::AIKernel.Providers.LocalLlm.LocalLlmProvider(new LocalLlmSettings
+        {
+            BonsaiModelPath = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".gguf")
+        });
+        Assert.Throws<FileNotFoundException>(() => { _ = provider.InitializeAsync(); });
+        Assert.False(await provider.IsAvailableAsync());
+        await provider.ShutdownAsync();
     }
 
     [Fact]

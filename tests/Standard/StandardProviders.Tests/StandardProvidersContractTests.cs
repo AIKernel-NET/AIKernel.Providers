@@ -30,14 +30,25 @@ public sealed class StandardProvidersContractTests
     }
 
     [Fact]
+    public async Task ZipSessionPublishesOnlyReadCapabilities()
+    {
+        var zip = new ZipFileSystemProvider("unused.zip") { CredentialValidator = _ => true };
+        await using var handle = await zip.OpenSessionAsync(new Credentials());
+        Assert.IsAssignableFrom<IReadableVfsSession>(handle);
+        Assert.IsAssignableFrom<INavigableVfsSession>(handle);
+        Assert.False(handle is IWritableVfsSession);
+        Assert.False(handle is IDeletableVfsSession);
+    }
+
+    [Fact]
     public async Task VfsSessionPreservesBinaryBytesWithoutSharingMutableData()
     {
         var memory = new MemoryFileSystemProvider { CredentialValidator = _ => true };
         await using var session = await memory.OpenSessionAsync(new Credentials());
         byte[] original = [0, 255, 128, 13];
-        await session.WriteFileAsync("/image", original);
+        await Assert.IsAssignableFrom<IWritableVfsSession>(session).WriteFileAsync("/image", original);
         original[1] = 0;
-        var snapshot = await session.ReadFileAsync("/image");
+        var snapshot = await Assert.IsAssignableFrom<IReadableVfsSession>(session).ReadReadableFileAsync("/image");
         Assert.Equal(new byte[] { 0, 255, 128, 13 }, await snapshot.ReadAsync());
         Assert.Equal(4, snapshot.Size);
     }
