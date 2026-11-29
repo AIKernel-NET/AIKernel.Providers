@@ -9,11 +9,13 @@
     <PackageReadmeFile>DOCUMENT-SEARCH.md</PackageReadmeFile>
     <PackageTags>aikernel;rag;document-search;markdown;provenance</PackageTags>
     <Description>Read-only local keyword search for Markdown and text, with reproducible document and excerpt references.</Description>
-    <PackageReleaseNotes>Uses the pinned AIKernel 0.3.0 dependency set. Adds bounded local document search using the existing IRagSearchProvider contract.</PackageReleaseNotes>
+    <PackageReleaseNotes>Uses the pinned AIKernel 0.3.0 dependency set. Adds publication-scoped retrieval, prefiltered vector and graph search, and reranker score reporting.</PackageReleaseNotes>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="AIKernel.Abstractions" Version="[0.3.0]" />
+    <PackageReference Include="AIKernel.Contracts.Reranking" Version="[0.3.0]" />
     <PackageReference Include="AIKernel.Dtos" Version="[0.3.0]" />
+    <None Update="SCOPED-SEARCH.md" Pack="true" PackagePath="/" />
     <None Update="DOCUMENT-SEARCH.md" Pack="true" PackagePath="/" />
     <None Update="DOCUMENT-SEARCH-ja.md" Pack="true" PackagePath="/" />
   </ItemGroup>
