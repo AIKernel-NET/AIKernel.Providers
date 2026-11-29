@@ -1,20 +1,20 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageVersion>0.1.4</PackageVersion>
+    <PackageVersion>0.3.0</PackageVersion>
     <Version>$(PackageVersion)</Version>
     <AssemblyVersion>0.1.4.0</AssemblyVersion>
-    <FileVersion>0.1.4.0</FileVersion>
+    <FileVersion>0.3.0.0</FileVersion>
     <InformationalVersion>$(PackageVersion)</InformationalVersion>
     <PackageValidationBaselineVersion />
     <PackageReadmeFile>STT.md</PackageReadmeFile>
     <PackageTags>aikernel;asr;stt;whisper;wav;cpu</PackageTags>
     <Description>Local CPU WAV transcription with the pinned multilingual Whisper small model.</Description>
-    <PackageReleaseNotes>Adds timed Japanese and English batch transcription with configurable limits and native cancellation.</PackageReleaseNotes>
+    <PackageReleaseNotes>Uses the pinned AIKernel 0.3.0 dependency set. Adds timed Japanese and English batch transcription with configurable limits and native cancellation.</PackageReleaseNotes>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <IsPackable Condition="'$(AsrRuntimeDirectory)' == ''">false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="AIKernel.Contracts.SpeechRecognition" Version="[0.1.4]" />
+    <PackageReference Include="AIKernel.Contracts.SpeechRecognition" Version="[0.3.0]" />
     <None Update="STT.md;THIRD_PARTY_NOTICES.txt" Pack="true" PackagePath="/" />
     <AsrRuntime Include="$(AsrRuntimeDirectory)/**/native/aikernel_whisper.dll;$(AsrRuntimeDirectory)/**/native/libaikernel_whisper.so;$(AsrRuntimeDirectory)/**/native/libaikernel_whisper.dylib"
                 Condition="'$(AsrRuntimeDirectory)' != ''" />
