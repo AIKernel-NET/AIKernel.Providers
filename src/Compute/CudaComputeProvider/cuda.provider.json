@@ -1,7 +1,7 @@
 {
   "providerId": "cuda.compute",
   "name": "CUDA Compute",
-  "version": "0.1.4",
+  "version": "0.3.0",
   "assembly": "CudaComputeProvider.dll",
   "capabilities": [
     "compute.dispatch",

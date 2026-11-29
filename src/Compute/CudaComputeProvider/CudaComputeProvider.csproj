@@ -1,5 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <PackageVersion>0.3.0</PackageVersion>
+    <Version>$(PackageVersion)</Version>
+    <FileVersion>0.3.0.0</FileVersion>
+    <InformationalVersion>$(PackageVersion)</InformationalVersion>
+    <PackageReleaseNotes>Uses the pinned AIKernel 0.3.0 dependency set.</PackageReleaseNotes>
     <Title>AIKernel.Providers.CudaCompute</Title>
     <PackageId>AIKernel.Providers.CudaCompute</PackageId>
     <Description>EN: Official AIKernel.NET extension provider for native CUDA compute modules.
@@ -8,17 +13,19 @@ JA: Native CUDA compute module を AIKernel 上で扱うための AIKernel.NET �
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="AIKernel.Common" Version="[$(AIKernelCorePackageVersion)]" />
-    <PackageReference Include="AIKernel.Core" Version="[$(AIKernelCorePackageVersion)]" />
-    <PackageReference Include="AIKernel.Abstractions" Version="$(AIKernelPackageVersion)" />
-    <PackageReference Include="AIKernel.Dtos" Version="$(AIKernelPackageVersion)" />
-    <PackageReference Include="AIKernel.Enums" Version="$(AIKernelPackageVersion)" />
+    <PackageReference Include="AIKernel.Common" Version="[0.3.0]" />
+    <PackageReference Include="AIKernel.Core" Version="[0.3.0]" />
+    <PackageReference Include="AIKernel.Abstractions" Version="[0.3.0]" />
+    <PackageReference Include="AIKernel.Dtos" Version="[0.3.0]" />
+    <PackageReference Include="AIKernel.Enums" Version="[0.3.0]" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.8" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\AIKernel.Providers.Compute\AIKernel.Providers.Compute.csproj" />
-    <ProjectReference Include="..\..\ProviderSubstrate\AIKernel.Providers.Substrate\AIKernel.Providers.Substrate.csproj" />
+    <ProjectReference Condition="'$(UseLocalPackageVersion)' == 'true'" Include="..\AIKernel.Providers.Compute\AIKernel.Providers.Compute.csproj" />
+    <PackageReference Condition="'$(UseLocalPackageVersion)' != 'true'" Include="AIKernel.Providers.Compute" Version="[0.3.0]" />
+    <ProjectReference Condition="'$(UseLocalPackageVersion)' == 'true'" Include="..\..\ProviderSubstrate\AIKernel.Providers.Substrate\AIKernel.Providers.Substrate.csproj" />
+    <PackageReference Condition="'$(UseLocalPackageVersion)' != 'true'" Include="AIKernel.Providers.Substrate" Version="[0.3.0]" />
   </ItemGroup>
 
   <ItemGroup>
