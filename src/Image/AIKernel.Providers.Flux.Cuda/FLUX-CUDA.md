@@ -1,5 +1,7 @@
 # AIKernel FLUX.2 CUDA image editing provider
 
+Local integration build: `AIKernel.Providers.Flux.Cuda 0.3.1`, `AIKernel.Contracts.Images 0.3.1` and `AIKernel.Kernel 0.3.0`.
+
 `FluxCudaImageProvider` edits RGB24 reference images with FLUX.2 [klein] 4B. The package targets .NET 10 and Windows x64. It uses the same `IImagePromptEditProvider` contract and [registered checkpoints](https://github.com/AIKernel-NET/AIKernel.Providers/blob/9fa32e5/src/Image/AIKernel.Providers.Flux/FLUX.md#register-the-local-model-files) as the CPU package.
 
 ```csharp
