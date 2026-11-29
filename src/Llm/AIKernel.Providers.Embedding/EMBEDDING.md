@@ -58,3 +58,5 @@ float[] vector = result.Items[0].Dense!;
 ```
 
 The available model accepts text and returns dense FP32 vectors. Requests for reduced dimensions, sparse output and unsupported modalities fail with provider error codes. Oversized batches and texts also fail. Inference observes cancellation. An instance without an initialized model has an empty model list and reports `provider.model_not_registered` for embedding requests.
+
+An empty, incomplete, or nested multimodal input returns `provider.invalid_request`. Well-formed image, audio, and multimodal inputs return `provider.unsupported_modality` for this text-only model. Either error fails the entire batch.

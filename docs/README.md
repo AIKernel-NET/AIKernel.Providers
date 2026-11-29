@@ -25,6 +25,11 @@ The historical v0.1.1.1 validation rules remain available in
 When a change crosses repositories, start with the
 [Cross-Repository Developer Guide v0.1.1.1](https://github.com/AIKernel-NET/AIKernel.NET/blob/main/docs/development/cross-repository-developer-guide-v0.1.1.1.md).
 
+Public Provider NuGet packages use the coordinated AIKernel release line for
+their first three version components. Module-only releases use the module's
+release count as the fourth component.
+[AIKernel versioning rules](https://github.com/AIKernel-NET/AIKernel.NET/blob/main/docs/guidelines/AIKERNEL_DEVELOPMENT_GUIDELINES.md)
+
 Providers owns substrate, manifests, descriptors, deterministic routing, and
 runtime-configurable providers. It must not own Gate decisions, browser/WASM
 runtime implementation, fixed native SDK bindings, or scenario semantics.

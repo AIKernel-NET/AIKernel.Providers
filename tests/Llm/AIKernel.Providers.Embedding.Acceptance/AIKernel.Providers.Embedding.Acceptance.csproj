@@ -2,9 +2,10 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <IsPackable>false</IsPackable>
+    <EmbeddingProviderVersion Condition="'$(EmbeddingProviderVersion)' == ''">0.1.4.1</EmbeddingProviderVersion>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="AIKernel.Providers.Embedding" Version="[0.1.4]" />
+    <PackageReference Include="AIKernel.Providers.Embedding" Version="[$(EmbeddingProviderVersion)]" />
     <PackageReference Include="AIKernel.Providers.LocalLlm" Version="[0.1.5]" />
     <PackageReference Include="AIKernel.Kernel.ProviderPlacement" Version="[0.1.4]" />
   </ItemGroup>

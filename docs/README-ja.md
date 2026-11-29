@@ -26,6 +26,10 @@ PyPI Trusted Publishing、Python wrapper scope は
 [リポジトリ横断開発者ガイド v0.1.1.1](https://github.com/AIKernel-NET/AIKernel.NET/blob/main/docs/development/cross-repository-developer-guide-v0.1.1.1-ja.md)
 を読んでください。
 
+Provider の NuGet 公開版は、AIKernel 全体のリリース系列を先頭3要素に使います。
+モジュール単独のリリースでは、モジュールごとのリリース回数を第4要素に付けます。
+[AIKernel のバージョニング規則](https://github.com/AIKernel-NET/AIKernel.NET/blob/main/docs/guidelines/AIKERNEL_DEVELOPMENT_GUIDELINES-jp.md)
+
 Providers は substrate、manifest、descriptor、deterministic routing、
 runtime-configurable provider を所有します。Gate decision、browser/WASM runtime
 implementation、固定 native SDK binding、scenario semantics は所有しません。

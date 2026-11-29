@@ -130,6 +130,20 @@ foreach (var modality in new EmbeddingInput[]
     {
         Inputs = [new EmbeddingInput.Text("valid"), modality]
     }));
+
+EmbeddingInput[] malformedMultimodal =
+[
+    new EmbeddingInput.Multimodal([new EmbeddingInput.Multimodal([new EmbeddingInput.Text("nested")])]),
+    new EmbeddingInput.Multimodal(null!),
+    new EmbeddingInput.Multimodal([]),
+    new EmbeddingInput.Multimodal([null!])
+];
+foreach (var input in malformedMultimodal)
+    await Fails(ProviderErrorCodes.InvalidRequest, () => provider.GenerateEmbeddingsAsync(new()
+    {
+        Inputs = [new EmbeddingInput.Text("valid"), input]
+    }));
+
 Check((await provider.EmbedAsync(reference.AtLimit)).Length == 384, "exact 512-token input succeeds");
 
 using (var cancel = new CancellationTokenSource())
@@ -183,6 +197,7 @@ var report = new
     TokenizerSha256 = descriptor.Metadata["tokenizer_sha256"],
     MaxReferenceComponentError = maxError,
     MaxNormError = maxNormError,
+    MalformedMultimodalChecks = malformedMultimodal.Length,
     CpuThreads = options.CpuThreads,
     InitializationMilliseconds = startup.Elapsed.TotalMilliseconds,
     ReferenceBatchMilliseconds = timings,
@@ -206,8 +221,9 @@ static void Check(bool condition, string detail)
 static async Task Fails(string code, Func<Task> run)
 {
     try { await run(); }
-    catch (ProviderOperationException error) when (error.Error.Code == code)
+    catch (ProviderOperationException error)
     {
+        Check(error.Error.Code == code, $"expected {code}, received {error.Error.Code}");
         Check(error.Error.Detail is null && error.InnerException is null, "diagnostics exclude request and internal details");
         return;
     }

@@ -192,6 +192,8 @@ public sealed class LocalEmbeddingProvider : IMultimodalEmbeddingProvider, IAsyn
             var input = request.Inputs[index];
             if (input is null || input is EmbeddingInput.Text { Value: null })
                 throw E5Model.Error(ProviderErrorCodes.InvalidRequest, "An embedding input is missing.");
+            if (input is EmbeddingInput.Multimodal multimodal)
+                ValidateMultimodalShape(multimodal, ct);
             if (input is not EmbeddingInput.Text text)
                 throw E5Model.Error(ProviderErrorCodes.UnsupportedModality, "The registered model accepts text inputs.");
             if (string.IsNullOrWhiteSpace(text.Value))
@@ -201,6 +203,19 @@ public sealed class LocalEmbeddingProvider : IMultimodalEmbeddingProvider, IAsyn
             texts[index] = text.Value;
         }
         return texts;
+    }
+
+    private static void ValidateMultimodalShape(EmbeddingInput.Multimodal input, CancellationToken cancellationToken)
+    {
+        if (input.Parts is not { Count: > 0 } parts)
+            throw E5Model.Error(ProviderErrorCodes.InvalidRequest, "Multimodal input requires a non-empty list of parts.");
+
+        foreach (var part in parts)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (part is null or EmbeddingInput.Multimodal)
+                throw E5Model.Error(ProviderErrorCodes.InvalidRequest, "Multimodal parts must be present and cannot be nested.");
+        }
     }
 
     /// <inheritdoc />
