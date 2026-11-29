@@ -3,7 +3,7 @@
 .NET 10とAIKernel 0.1.4向けのローカル画像処理です。Windows x64用のネイティブOpenCVは依存パッケージから復元されます。アプリからは `AIKernel.Contracts.Images` のインターフェースを使い、実行先はホストで構成します。
 
 ```sh
-dotnet add package AIKernel.Providers.Image --version 0.3.0
+dotnet add package AIKernel.Providers.Image --version 0.3.1
 ```
 
 ```csharp

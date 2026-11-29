@@ -3,7 +3,7 @@
 Local CPU processing for .NET 10 and the AIKernel 0.1.4 package family. Windows x64 includes its native OpenCV runtime. The application uses `AIKernel.Contracts.Images` and configures provider implementations at startup.
 
 ```sh
-dotnet add package AIKernel.Providers.Image --version 0.3.0
+dotnet add package AIKernel.Providers.Image --version 0.3.1
 ```
 
 ```csharp
