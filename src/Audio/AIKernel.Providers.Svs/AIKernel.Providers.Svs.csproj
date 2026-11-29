@@ -5,19 +5,19 @@
     <PackageVersion>0.3.0</PackageVersion>
     <Version>$(PackageVersion)</Version>
     <AssemblyVersion>0.1.4.0</AssemblyVersion>
-    <FileVersion>$(PackageVersion)</FileVersion>
+    <FileVersion>0.3.0.0</FileVersion>
     <InformationalVersion>$(PackageVersion)</InformationalVersion>
     <PackageValidationBaselineVersion />
     <PackageReadmeFile>SVS.md</PackageReadmeFile>
     <PackageTags>aikernel;provider;svs;diffsinger;audio;wav</PackageTags>
     <Description>AIKernel 0.3.0 capability adapter for an externally provisioned score singing engine.</Description>
-    <PackageReleaseNotes>Initial monophonic MusicXML synthesis, PCM24 artifacts and managed DiffSinger worker.</PackageReleaseNotes>
+    <PackageReleaseNotes>Uses the pinned AIKernel 0.3.0 dependency set. Initial monophonic MusicXML synthesis, PCM24 artifacts and managed DiffSinger worker.</PackageReleaseNotes>
     <SvsContractPackageVersion Condition="'$(SvsContractPackageVersion)' == ''">[0.3.0]</SvsContractPackageVersion>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="AIKernel.Abstractions" Version="$(SvsContractPackageVersion)" />
-    <PackageReference Include="AIKernel.Dtos" Version="$(SvsContractPackageVersion)" />
-    <PackageReference Include="AIKernel.Enums" Version="$(SvsContractPackageVersion)" />
+    <PackageReference Include="AIKernel.Abstractions" Version="[0.3.0]" />
+    <PackageReference Include="AIKernel.Dtos" Version="[0.3.0]" />
+    <PackageReference Include="AIKernel.Enums" Version="[0.3.0]" />
     <None Update="svs.provider.json" CopyToOutputDirectory="PreserveNewest" Pack="true" PackagePath="providers/" />
     <None Update="svs.settings.example.json" Pack="true" PackagePath="providers/" />
     <None Update="docs/SVS.md" Pack="true" PackagePath="SVS.md" />
