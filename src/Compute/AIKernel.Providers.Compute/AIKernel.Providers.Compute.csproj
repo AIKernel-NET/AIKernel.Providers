@@ -1,5 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <PackageVersion>0.3.0</PackageVersion>
+    <Version>$(PackageVersion)</Version>
+    <FileVersion>0.3.0.0</FileVersion>
+    <InformationalVersion>$(PackageVersion)</InformationalVersion>
+    <PackageReleaseNotes>Uses the pinned AIKernel 0.3.0 dependency set.</PackageReleaseNotes>
     <Title>AIKernel.Providers.Compute</Title>
     <PackageId>AIKernel.Providers.Compute</PackageId>
     <Description>EN: Pure managed compute provider substrate with backend-neutral buffer metadata descriptors.
