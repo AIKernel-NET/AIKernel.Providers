@@ -1,9 +1,11 @@
 # AIKernel FLUX.2 image editing provider
 
+Local integration build: `AIKernel.Providers.Flux 0.3.1`, `AIKernel.Contracts.Images 0.3.1` and `AIKernel.Kernel 0.3.0`.
+
 This independent provider edits an RGB24 reference image with a text instruction using FLUX.2 [klein] 4B. It targets .NET 10 with Windows x64 CPU execution. The original image provider can be used in the same application.
 
 ```sh
-dotnet add package AIKernel.Providers.Flux --version 0.1.5
+dotnet add package AIKernel.Providers.Flux --version 0.3.1
 ```
 
 ```csharp
