@@ -1,5 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <PackageVersion>0.3.0</PackageVersion>
+    <Version>$(PackageVersion)</Version>
+    <FileVersion>0.3.0.0</FileVersion>
+    <InformationalVersion>$(PackageVersion)</InformationalVersion>
+    <DistributedContractVersion>[0.3.0]</DistributedContractVersion>
+    <PackageReleaseNotes>Uses the pinned AIKernel 0.3.0 dependency set.</PackageReleaseNotes>
     <Title>AIKernel.Providers.Perception</Title>
     <PackageId>AIKernel.Providers.Perception</PackageId>
     <Description>EN: Pure managed perception provider substrate with capability descriptors and deterministic routing policies.
@@ -12,7 +18,8 @@ JA: capability descriptor と deterministic routing policy を含む pure manage
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\ProviderSubstrate\AIKernel.Providers.Substrate\AIKernel.Providers.Substrate.csproj" />
+    <ProjectReference Condition="'$(UseLocalPackageVersion)' == 'true'" Include="..\..\ProviderSubstrate\AIKernel.Providers.Substrate\AIKernel.Providers.Substrate.csproj" />
+    <PackageReference Condition="'$(UseLocalPackageVersion)' != 'true'" Include="AIKernel.Providers.Substrate" Version="[0.3.0]" />
   </ItemGroup>
 
   <ItemGroup>
@@ -21,6 +28,6 @@ JA: capability descriptor と deterministic routing policy を含む pure manage
   <Import Project="../../../SharedContracts.props" />
   <ItemGroup>
     <ProjectReference Condition="'$(AIKernelContractSourceRoot)' != ''" Include="$(AIKernelContractSourceRoot)/AIKernel.Contracts/AIKernel.Contracts.csproj" Aliases="global,PerceptionContracts" />
-    <PackageReference Condition="'$(AIKernelContractSourceRoot)' == ''" Include="AIKernel.Contracts" Version="$(DistributedContractVersion)" Aliases="global,PerceptionContracts" />
+    <PackageReference Condition="'$(AIKernelContractSourceRoot)' == ''" Include="AIKernel.Contracts" Version="[0.3.0]" Aliases="global,PerceptionContracts" />
   </ItemGroup>
 </Project>
