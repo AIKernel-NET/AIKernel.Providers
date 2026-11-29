@@ -1,10 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <PackageReleaseNotes>Uses the pinned AIKernel 0.3.0 dependency set.</PackageReleaseNotes>
     <PackageVersion>0.3.0</PackageVersion>
     <Version>$(PackageVersion)</Version>
     <FileVersion>0.3.0.0</FileVersion>
     <InformationalVersion>$(PackageVersion)</InformationalVersion>
-    <PackageReleaseNotes>Uses the pinned AIKernel 0.3.0 dependency set.</PackageReleaseNotes>
     <Title>AIKernel.Providers.Standard</Title>
     <PackageId>AIKernel.Providers.Standard</PackageId>
     <Description>EN: Official AIKernel.NET standard OS driver providers for compute, file system, logging, process supervision, event bus, network, scheduling, and profiling.
