@@ -19,7 +19,8 @@
   <ItemGroup>
     <ProjectReference Condition="'$(FluxContractSource)' != ''" Include="$(FluxContractSource)" />
     <PackageReference Condition="'$(FluxContractSource)' == ''" Include="AIKernel.Contracts.Images" Version="[0.3.1]" />
-    <PackageReference Include="AIKernel.Kernel" Version="[0.3.0]" />
+    <PackageReference Condition="'$(AIKernelKernelSourceProject)' == ''" Include="AIKernel.Kernel" Version="[0.3.0.1]" />
+    <ProjectReference Condition="'$(AIKernelKernelSourceProject)' != ''" Include="$(AIKernelKernelSourceProject)" />
     <Compile Include="../AIKernel.Providers.Flux/FluxImageProvider.cs" Link="FluxCudaImageProvider.cs" />
     <Compile Include="../AIKernel.Providers.Flux/FluxCheckpointPages.cs" Link="FluxCheckpointPages.cs" />
     <Compile Include="../AIKernel.Providers.Flux/FluxNative.cs" Link="FluxNative.cs" />

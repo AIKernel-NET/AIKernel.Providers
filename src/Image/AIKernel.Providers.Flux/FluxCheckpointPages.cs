@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using AIKernel.Kernel.Inference;
 using AIKernel.Kernel.Memory;
 
 namespace AIKernel.Providers.Flux;
@@ -46,6 +47,7 @@ internal sealed class FluxCheckpointPages : IVirtualMemorySource, IDisposable
                 byPath.Add(path, new Checkpoint(file, bytes, nextPage, count));
                 Paths[i] = path;
                 VerifyCheckpoint(file, bytes, hash, name, scratch, token);
+                if (Path.GetExtension(name).Equals(".gguf", StringComparison.OrdinalIgnoreCase)) _ = GgufModelInspector.Inspect(file);
                 nextPage += count;
             }
             pages = new VirtualMemorySpace(nextPage, PageBytes, pageCount, swapDirectory, source: this);
