@@ -2,6 +2,17 @@
 
 [English](RELEASE_NOTES.md)
 
+## 0.3.1
+
+Distributed、Flux、Flux.Cuda、Image は、0.3.0 の統合作業に先立って確定した配布セットです。Flux、Flux.Cuda、Image は別途確定した AIKernel.Contracts.Images 0.3.1 を参照します。
+
+## 0.3.0
+
+- **Standard** の `FileSystemProviderBase.OpenSessionAsync(IVfsCredentials)` の戻り型は `Task<IVfsSessionHandle>` です。旧署名でコンパイルした呼び出し側や派生Providerは再ビルドし、読み取り・書き込みは必要な能力インターフェースを確認してから実行してください。
+- **DocumentSearch** は Markdown とテキストを対象に、公開範囲を指定したキーワード・ベクトル・グラフ検索、出典・抜粋、再ランキング結果を提供します。
+- **Embedding、Reranker、Stt** は共有の要求契約を使い、CPUでテキストのベクトル化、順位付け、WAV文字起こしを行います。
+- **LocalLlm** は AIKernel.Kernel に登録したモデルを使います。導入は[パッケージの手順](src/Llm/LocalLlmProvider/docs/README.md)を参照してください。
+
 ## 0.1.4
 
 標準 Provider に認証付き HTTP と MCP Streamable HTTP、複数サーバーの接続管理を追加しました。サンプルでは MCP で保存したメモを同じ ID で HTTP から取得できます。[起動と試験手順](samples/DistributedApplication/README.md)

@@ -9,7 +9,7 @@
     <PackageReadmeFile>PROVIDER-WORK.md</PackageReadmeFile>
     <PackageTags>aikernel;provider;placement;http</PackageTags>
     <Description>Authenticated central pull transport for AIKernel provider placement ABI v1.</Description>
-    <PackageReleaseNotes>Uses the pinned AIKernel 0.3.0 dependency set. First central worker transport for AIKernel 0.1.4 applications.</PackageReleaseNotes>
+    <PackageReleaseNotes>Provides an authenticated central worker pull transport for AIKernel provider placement ABI v1.</PackageReleaseNotes>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="AIKernel.Abstractions" Version="[0.3.0]" />

@@ -10,7 +10,7 @@
     <PackageValidationBaselineVersion>0.2.0</PackageValidationBaselineVersion>
     <PackageReadmeFile>IMAGE.md</PackageReadmeFile>
     <PackageTags>aikernel;provider;image;opencv;birefnet;cosmos</PackageTags>
-    <Description>Local CPU illustration, background removal, and Cosmos 3 Edge visual tagging for .NET 10.</Description>
+    <Description>Windows x64 provider for local CPU illustration, background removal, and Cosmos 3 Edge visual tagging on .NET 10.</Description>
     <PackageReleaseNotes>Adds optional CPU matte edge refinement, contraction and color decontamination with unchanged default output.</PackageReleaseNotes>
     <ImageContractSourceRoot Condition="'$(UseAIKernelContractSource)' != 'false' and Exists('$(MSBuildThisFileDirectory)../../../../AIKernel.NET/src/AIKernel.Contracts.Images/AIKernel.Contracts.Images.csproj')">$(MSBuildThisFileDirectory)../../../../AIKernel.NET/src</ImageContractSourceRoot>
   </PropertyGroup>

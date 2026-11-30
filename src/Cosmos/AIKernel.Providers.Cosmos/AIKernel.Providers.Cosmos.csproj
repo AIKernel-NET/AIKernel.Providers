@@ -9,7 +9,7 @@
     <!-- First release of this package; there is no baseline package on NuGet. -->
     <PackageValidationBaselineVersion />
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
-    <PackageReadmeFile>COSMOS_SCENE_P0.md</PackageReadmeFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageReleaseNotes>Uses the pinned AIKernel 0.3.0 dependency set. Contain host clock failures in the readiness error path. Return probe_failed without private details, preserve cancellation type/task state/caller token, revoke cached approval before fallback clock reads and retain stopped/quarantined state. Healthy-clock failure bytes, hash formulas, Scene v1, journal formats remain unchanged. Real deployment acceptance is pending.</PackageReleaseNotes>
     <Description>Optional, authenticated scene observation jobs and NVIDIA Cosmos Reasoner transport. Does not execute proposed actions.</Description>
   </PropertyGroup>

@@ -1,9 +1,9 @@
 # AIKernel.Providers
 
 
-0.1.4 · [HTTPとMCPから同じメモを操作する](samples/DistributedApplication/README.md)
+0.3.x · [HTTPとMCPから同じメモを操作する](samples/DistributedApplication/README.md)
 
-CUDA Driverの既定値（0.1.4準備）：[移行と互換性](docs/CUDA-DRIVER-MIGRATION.md)。
+CUDA Driverの互換性：[移行と互換性](docs/CUDA-DRIVER-MIGRATION.md)。
 
 [English README](README.md)
 
@@ -37,7 +37,7 @@ module として読み込まれることを想定しています。AIKernel.Core
 AIKernel.Abstractions が定義する contract boundary を維持しながら、capability
 descriptor と invocation surface を公開します。
 
-現在の SDK 系列は 0.1.4 です。Provider の初回公開は 0.1.4 とし、モジュール単独の再リリースでは 0.1.4.1 のように第4要素を進めます。過去に異なる採番で公開したモジュールの版は、[パッケージ導入ガイド](https://aikernel.net/docs/operations/PACKAGE_INSTALLATION_GUIDE-jp/)で確認できます。
+現在の SDK 系列は 0.3.x です。以下のコマンドは公開済みの基準版を指定します。パッチ版を使うときは、参照するパッケージをそのパッチの固定依存に揃えてください。版の一覧は[パッケージ導入ガイド](https://aikernel.net/docs/operations/PACKAGE_INSTALLATION_GUIDE-jp/)で確認できます。
 
 リリースノート:
 
@@ -51,9 +51,9 @@ credential、local model runtime、native driver を有効化する前に、ま�
 manifest の検証から始めます。
 
 ```bash
-dotnet add package AIKernel.Providers.Standard --version 0.1.4
-dotnet add package AIKernel.Providers.ChatOpenAI --version 0.1.4
-dotnet add package AIKernel.Providers.MicrosoftAI --version 0.1.4
+dotnet add package AIKernel.Providers.Standard --version 0.3.0
+dotnet add package AIKernel.Providers.ChatOpenAI --version 0.3.0
+dotnet add package AIKernel.Providers.MicrosoftAI --version 0.3.0
 ```
 
 OS driver surface が必要な場合は `AIKernel.Providers.Standard` を使用します。LLM、
@@ -62,7 +62,8 @@ chat、pipeline、CUDA、MicrosoftAI の Provider package は、その capabilit
 
 ## どの Provider を選ぶべきか
 
-- ローカル画像編集とCosmos 3 Edgeによるタグ付けは、0.1.4向けの [AIKernel.Providers.Image](src/Image/AIKernel.Providers.Image/docs/IMAGE.ja.md) を使います。
+- ローカル画像編集とCosmos 3 Edgeによるタグ付けは、Windows x64 用の [AIKernel.Providers.Image](src/Image/AIKernel.Providers.Image/docs/IMAGE.ja.md) を使います。
+- ローカルの Markdown・テキストをキーワード、ベクトル、グラフから検索するには、[DocumentSearch](src/Retrieval/AIKernel.Providers.DocumentSearch/DOCUMENT-SEARCH-ja.md) を参照してください。
 - ローカルだけで model runtime を動かしたい -> `AIKernel.Providers.LocalLlm`
 - OpenAI-compatible API を使いたい -> `AIKernel.Providers.ChatOpenAI`
 - Microsoft.Extensions.AI / Azure AI 系 integration を使いたい -> `AIKernel.Providers.MicrosoftAI`
@@ -144,7 +145,7 @@ MicrosoftAIProvider は managed package と dependency-injection extension surfa
 `aikernel-providers` は、公式拡張 Provider セット向けに予約している Python
 wrapper 名です。
 
-PyPI は `python -m pip install aikernel-providers==0.1.4` で導入できます。
+Python ラッパーの公開版は [PyPI](https://pypi.org/project/aikernel-providers/) で確認できます。上記の NuGet 手順は .NET 向けです。
 
 C# Provider contract boundary を Python object と helper function として公開します。
 
@@ -207,16 +208,16 @@ dotnet test AIKernel.Providers.slnx
 .NET host では、公開後に NuGet package を使用します。
 
 ```bash
-dotnet add package AIKernel.Providers.ChatOpenAI --version 0.1.4
-dotnet add package AIKernel.Providers.ChatHistory --version 0.1.4
-dotnet add package AIKernel.Providers.Substrate --version 0.1.4
-dotnet add package AIKernel.Providers.Council --version 0.1.4
-dotnet add package AIKernel.Providers.Audio --version 0.1.4
-dotnet add package AIKernel.Providers.Compute --version 0.1.4
-dotnet add package AIKernel.Providers.CudaCompute --version 0.1.4
-dotnet add package AIKernel.Providers.DynamicPipelineCompiler --version 0.1.4
+dotnet add package AIKernel.Providers.ChatOpenAI --version 0.3.0
+dotnet add package AIKernel.Providers.ChatHistory --version 0.3.0
+dotnet add package AIKernel.Providers.Substrate --version 0.3.0
+dotnet add package AIKernel.Providers.Council --version 0.3.0
+dotnet add package AIKernel.Providers.Audio --version 0.3.0
+dotnet add package AIKernel.Providers.Compute --version 0.3.0
+dotnet add package AIKernel.Providers.CudaCompute --version 0.3.0
+dotnet add package AIKernel.Providers.DynamicPipelineCompiler --version 0.3.0
 dotnet add package AIKernel.Providers.LocalLlm --version 0.1.6
-dotnet add package AIKernel.Providers.MicrosoftAI --version 0.1.4
+dotnet add package AIKernel.Providers.MicrosoftAI --version 0.3.0
 ```
 
 他の Provider と公開版は[パッケージ導入ガイド](https://aikernel.net/docs/operations/PACKAGE_INSTALLATION_GUIDE-jp/)をご覧ください。

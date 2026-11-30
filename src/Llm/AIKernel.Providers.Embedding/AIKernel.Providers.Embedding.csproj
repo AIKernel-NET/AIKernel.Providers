@@ -9,7 +9,7 @@
     <PackageReadmeFile>EMBEDDING.md</PackageReadmeFile>
     <PackageTags>aikernel;embedding;onnx;multilingual;cpu</PackageTags>
     <Description>Local CPU multilingual text embeddings using the pinned multilingual-e5-small FP32 ONNX model.</Description>
-    <PackageReleaseNotes>Uses the pinned AIKernel 0.3.0 dependency set. Adds real local text embeddings with configurable limits and AIKernel 0.1.4 text API compatibility.</PackageReleaseNotes>
+    <PackageReleaseNotes>Provides multilingual-e5-small CPU text embeddings, typed batch requests, and configurable limits. Retains the existing text interfaces.</PackageReleaseNotes>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="AIKernel.Contracts.Embedding" Version="[0.3.0]" />
