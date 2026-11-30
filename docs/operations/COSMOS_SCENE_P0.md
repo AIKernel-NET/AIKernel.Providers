@@ -1,6 +1,6 @@
 # Cosmos シーン観測 API v1 — AIKernel 実装・接続契約
 
-更新: 2026-11-12。TheoriaCast の P0 要望に対するローカル開発版。
+2026-11-12時点の初期検証の記録です。現在の導入情報は[パッケージのREADME](../../README-ja.md)を参照してください。
 パッケージ: `AIKernel.Providers.Cosmos` **0.1.4-dev13** / .NET 10。
 実装・オフライン試験と実機受入は別の段階です。実 Cosmos による B01〜B06 の受入は未完了です。
 

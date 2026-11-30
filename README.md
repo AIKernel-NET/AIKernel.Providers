@@ -1,9 +1,9 @@
 # AIKernel.Providers
 
 
-0.1.4 · [Run the HTTP/MCP notes sample](samples/DistributedApplication/README.en.md)
+0.3.x · [Run the HTTP/MCP notes sample](samples/DistributedApplication/README.en.md)
 
-CUDA Driver defaults in 0.1.4: [migration and compatibility](docs/CUDA-DRIVER-MIGRATION.md).
+CUDA Driver compatibility: [migration and compatibility](docs/CUDA-DRIVER-MIGRATION.md).
 
 [日本語 README](README-ja.md)
 
@@ -46,7 +46,7 @@ repository keeps only driver implementations such as CPU/CUDA compute,
 standard file systems, logging drivers, process supervisor drivers, network
 drivers, schedulers, and profilers.
 
-The current SDK line is 0.1.4. A Provider starts at 0.1.4 and uses a fourth component for module-only releases, such as 0.1.4.1. The [installation guide](https://aikernel.net/docs/operations/PACKAGE_INSTALLATION_GUIDE/) lists the published versions, including modules previously published with other numbering.
+The current SDK line is 0.3.x. The commands below pin the published base versions. When using a patch, use its exact dependency versions together. The [installation guide](https://aikernel.net/docs/operations/PACKAGE_INSTALLATION_GUIDE/) lists published versions.
 
 ## Concept Elevation
 
@@ -69,9 +69,9 @@ manifest validation before enabling live endpoints, credentials, local model
 runtimes, or native drivers.
 
 ```bash
-dotnet add package AIKernel.Providers.Standard --version 0.1.4
-dotnet add package AIKernel.Providers.ChatOpenAI --version 0.1.4
-dotnet add package AIKernel.Providers.MicrosoftAI --version 0.1.4
+dotnet add package AIKernel.Providers.Standard --version 0.3.0
+dotnet add package AIKernel.Providers.ChatOpenAI --version 0.3.0
+dotnet add package AIKernel.Providers.MicrosoftAI --version 0.3.0
 ```
 
 Use `AIKernel.Providers.Standard` for OS driver surfaces. Add LLM, chat,
@@ -80,7 +80,8 @@ actually part of the host.
 
 ## Which Provider Should I Choose?
 
-- Local image editing and Cosmos 3 Edge tagging → [AIKernel.Providers.Image](src/Image/AIKernel.Providers.Image/docs/IMAGE.md) for the 0.1.4 package family.
+- Local image editing and Cosmos 3 Edge tagging → [AIKernel.Providers.Image](src/Image/AIKernel.Providers.Image/docs/IMAGE.md) on Windows x64.
+- For keyword, vector, and graph retrieval from local Markdown and text, use [DocumentSearch](src/Retrieval/AIKernel.Providers.DocumentSearch/DOCUMENT-SEARCH.md).
 - Local-only model runtime -> `AIKernel.Providers.LocalLlm`
 - OpenAI-compatible API -> `AIKernel.Providers.ChatOpenAI`
 - Microsoft.Extensions.AI / Azure AI style integration -> `AIKernel.Providers.MicrosoftAI`
@@ -161,7 +162,7 @@ extension surface; it does not currently ship a separate manifest file.
 `aikernel-providers` is the reserved Python wrapper name for the official
 extension provider set.
 
-Install the matching SDK-line wrapper with `python -m pip install aikernel-providers==0.1.4`.
+See [PyPI](https://pypi.org/project/aikernel-providers/) for available Python wrapper versions. The NuGet instructions here are for .NET.
 
 It exposes the C# provider contract boundary as Python objects and helper
 functions:
@@ -226,16 +227,16 @@ Common package metadata is centralized in `Directory.Build.props`.
 For .NET hosts during public release:
 
 ```bash
-dotnet add package AIKernel.Providers.ChatOpenAI --version 0.1.4
-dotnet add package AIKernel.Providers.ChatHistory --version 0.1.4
-dotnet add package AIKernel.Providers.Substrate --version 0.1.4
-dotnet add package AIKernel.Providers.Council --version 0.1.4
-dotnet add package AIKernel.Providers.Audio --version 0.1.4
-dotnet add package AIKernel.Providers.Compute --version 0.1.4
-dotnet add package AIKernel.Providers.CudaCompute --version 0.1.4
-dotnet add package AIKernel.Providers.DynamicPipelineCompiler --version 0.1.4
+dotnet add package AIKernel.Providers.ChatOpenAI --version 0.3.0
+dotnet add package AIKernel.Providers.ChatHistory --version 0.3.0
+dotnet add package AIKernel.Providers.Substrate --version 0.3.0
+dotnet add package AIKernel.Providers.Council --version 0.3.0
+dotnet add package AIKernel.Providers.Audio --version 0.3.0
+dotnet add package AIKernel.Providers.Compute --version 0.3.0
+dotnet add package AIKernel.Providers.CudaCompute --version 0.3.0
+dotnet add package AIKernel.Providers.DynamicPipelineCompiler --version 0.3.0
 dotnet add package AIKernel.Providers.LocalLlm --version 0.1.6
-dotnet add package AIKernel.Providers.MicrosoftAI --version 0.1.4
+dotnet add package AIKernel.Providers.MicrosoftAI --version 0.3.0
 ```
 
 See the [installation guide](https://aikernel.net/docs/operations/PACKAGE_INSTALLATION_GUIDE/) for additional Providers and their published versions.

@@ -1,6 +1,6 @@
 # 出典付きローカル文書検索
 
-`AIKernel.Providers.DocumentSearch` はAIKernel 0.3.0の `IRagSearchProvider` を実装します。ホスト指定フォルダー内のUTF-8の `.md`、`.markdown`、`.txt` をCPUでキーワード検索します。公開範囲を指定し、埋め込み・グラフ・再順位付けを組み合わせる方法は[公開範囲付き検索](SCOPED-SEARCH.md)を参照してください。
+`AIKernel.Providers.DocumentSearch` は、ホストが指定したフォルダーの UTF-8 Markdown・テキストから、キーワード、ベクトル、グラフで検索し、出典と再照合可能な抜粋を返します。以下はCPUで動く `IRagSearchProvider` のキーワード検索例です。ベクトル・グラフ検索と再順位付けの構成は[公開範囲付き検索](SCOPED-SEARCH.md)を参照してください。
 
 ```csharp
 using AIKernel.Abstractions.Providers;

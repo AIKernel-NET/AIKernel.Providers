@@ -28,7 +28,7 @@
     <Authors>Takuya Sogawa</Authors>
     <Company>AIKernel-NET</Company>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
-    <PackageProjectUrl>https://www.nuget.org/profiles/AIKernel-NET</PackageProjectUrl>
+    <PackageProjectUrl>https://aikernel.net/</PackageProjectUrl>
     <RepositoryUrl>https://github.com/AIKernel-NET/AIKernel.Providers</RepositoryUrl>
     <Copyright>Copyright © 2026 Takuya Sogawa of AIKernel-NET</Copyright>
     <PackageTags>aikernel;providers;official-provider-set;openai;microsoft-ai;cuda;cpu-compute;filesystem;logging;process-supervisor;event-bus;network;scheduler;profiler;local-llm;chat-history;pipeline-compiler;semantic-runtime</PackageTags>

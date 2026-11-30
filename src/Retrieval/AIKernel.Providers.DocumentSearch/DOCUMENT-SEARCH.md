@@ -1,6 +1,6 @@
 # Local document search
 
-`AIKernel.Providers.DocumentSearch` implements `IRagSearchProvider` from AIKernel 0.3.0. It searches UTF-8 `.md`, `.markdown` and `.txt` files under a host-selected directory on the CPU. It uses keyword matching. For publication-scoped searches with optional embedding, graph and reranking stages, see [Scoped search](SCOPED-SEARCH.md).
+`AIKernel.Providers.DocumentSearch` supports keyword, vector, and graph search over local UTF-8 Markdown and text, with publication scopes and reproducible citations and excerpts. This example uses the CPU keyword implementation of `IRagSearchProvider`. See [Scoped search](SCOPED-SEARCH.md) for the vector, graph, and reranking configuration.
 
 ```csharp
 using AIKernel.Abstractions.Providers;

@@ -8,7 +8,7 @@
     <PackageValidationBaselineVersion></PackageValidationBaselineVersion>
     <PackageReadmeFile>DOCUMENT-SEARCH.md</PackageReadmeFile>
     <PackageTags>aikernel;rag;document-search;markdown;provenance</PackageTags>
-    <Description>Read-only local keyword search for Markdown and text, with reproducible document and excerpt references.</Description>
+    <Description>Read-only local keyword, vector, and graph search for Markdown and text, with publication scopes and reproducible citations and excerpts.</Description>
     <PackageReleaseNotes>Uses the pinned AIKernel 0.3.0 dependency set. Adds publication-scoped retrieval, prefiltered vector and graph search, and reranker score reporting.</PackageReleaseNotes>
   </PropertyGroup>
   <ItemGroup>
