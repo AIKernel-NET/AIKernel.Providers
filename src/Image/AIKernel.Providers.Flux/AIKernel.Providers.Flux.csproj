@@ -18,7 +18,8 @@
   <ItemGroup>
     <ProjectReference Condition="'$(FluxContractSource)' != ''" Include="$(FluxContractSource)" />
     <PackageReference Condition="'$(FluxContractSource)' == ''" Include="AIKernel.Contracts.Images" Version="[0.3.1]" />
-    <PackageReference Include="AIKernel.Kernel" Version="[0.3.0]" />
+    <PackageReference Condition="'$(AIKernelKernelSourceProject)' == ''" Include="AIKernel.Kernel" Version="[0.3.0.1]" />
+    <ProjectReference Condition="'$(AIKernelKernelSourceProject)' != ''" Include="$(AIKernelKernelSourceProject)" />
     <None Update="FLUX.md" Pack="true" PackagePath="FLUX.md" />
     <None Update="THIRD_PARTY_NOTICES.txt" Pack="true" PackagePath="THIRD_PARTY_NOTICES.txt" />
     <None Include="$(FluxNativeLibrary)" Condition="'$(FluxNativeLibrary)' != ''" Pack="true" PackagePath="runtimes/win-x64/native/aikernel_flux.dll" />
