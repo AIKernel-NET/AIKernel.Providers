@@ -1,5 +1,7 @@
 # AIKernel.Providers
 
+公式Providerの現行系列は `0.3.x` です。Distributed、Flux、Flux.Cuda、Image は `0.3.1.1`、このリポジトリのその他の現行Providerは `0.3.0.1` です。
+
 
 0.3.x · [HTTPとMCPから同じメモを操作する](samples/DistributedApplication/README.md)
 
@@ -51,9 +53,9 @@ credential、local model runtime、native driver を有効化する前に、ま�
 manifest の検証から始めます。
 
 ```bash
-dotnet add package AIKernel.Providers.Standard --version 0.3.0
-dotnet add package AIKernel.Providers.ChatOpenAI --version 0.3.0
-dotnet add package AIKernel.Providers.MicrosoftAI --version 0.3.0
+dotnet add package AIKernel.Providers.Standard --version 0.3.0.1
+dotnet add package AIKernel.Providers.ChatOpenAI --version 0.3.0.1
+dotnet add package AIKernel.Providers.MicrosoftAI --version 0.3.0.1
 ```
 
 OS driver surface が必要な場合は `AIKernel.Providers.Standard` を使用します。LLM、
@@ -208,16 +210,16 @@ dotnet test AIKernel.Providers.slnx
 .NET host では、公開後に NuGet package を使用します。
 
 ```bash
-dotnet add package AIKernel.Providers.ChatOpenAI --version 0.3.0
-dotnet add package AIKernel.Providers.ChatHistory --version 0.3.0
-dotnet add package AIKernel.Providers.Substrate --version 0.3.0
-dotnet add package AIKernel.Providers.Council --version 0.3.0
-dotnet add package AIKernel.Providers.Audio --version 0.3.0
-dotnet add package AIKernel.Providers.Compute --version 0.3.0
-dotnet add package AIKernel.Providers.CudaCompute --version 0.3.0
-dotnet add package AIKernel.Providers.DynamicPipelineCompiler --version 0.3.0
+dotnet add package AIKernel.Providers.ChatOpenAI --version 0.3.0.1
+dotnet add package AIKernel.Providers.ChatHistory --version 0.3.0.1
+dotnet add package AIKernel.Providers.Substrate --version 0.3.0.1
+dotnet add package AIKernel.Providers.Council --version 0.3.0.1
+dotnet add package AIKernel.Providers.Audio --version 0.3.0.1
+dotnet add package AIKernel.Providers.Compute --version 0.3.0.1
+dotnet add package AIKernel.Providers.CudaCompute --version 0.3.0.1
+dotnet add package AIKernel.Providers.DynamicPipelineCompiler --version 0.3.0.1
 dotnet add package AIKernel.Providers.LocalLlm --version 0.1.6
-dotnet add package AIKernel.Providers.MicrosoftAI --version 0.3.0
+dotnet add package AIKernel.Providers.MicrosoftAI --version 0.3.0.1
 ```
 
 他の Provider と公開版は[パッケージ導入ガイド](https://aikernel.net/docs/operations/PACKAGE_INSTALLATION_GUIDE-jp/)をご覧ください。
