@@ -3,6 +3,34 @@ using AIKernel.Providers.DocumentSearch;
 public sealed class LocalVectorCollectionTests
 {
     [Fact]
+    public async Task CanonicalSourceOrderAndQuantizedRowsAreIntegrityChecked()
+    {
+        string directory = Directory.CreateTempSubdirectory().FullName;
+        try
+        {
+            var ct = TestContext.Current.CancellationToken;
+            string path = Path.Combine(directory, "index.json");
+            var model = new VectorModel("encoder", "v1", 3);
+            var recipe = new VectorBuildRecipe(model, "one source per chunk",
+                [VectorSource.FromText("x", "x"), VectorSource.FromText("y", "y")]);
+            Task<string> Read(string id, CancellationToken _) => Task.FromResult(id);
+            Task<float[]> Embed(string id, CancellationToken _) =>
+                Task.FromResult<float[]>(id == "x" ? [1f, 0.5f, -1f] : [0f, 1f, 0f]);
+            await LocalVectorCollection.BuildAsync(path, recipe, model, Read, Embed, ct);
+            var index = LocalVectorCollection.Open(path, recipe with { Sources = recipe.Sources.Reverse().ToArray() }, model);
+            var hits = await index.SearchAsync(model, [0, 1, 0], 2, Read, ct);
+            Assert.Equal("y", hits[0].Source.Id);
+            var json = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(path))!;
+            var codes = json["Rows"]![0]!["Codes"]!;
+            Assert.Equal(new byte[] { 254, 191, 0 }, Convert.FromBase64String(codes.GetValue<string>()));
+            json["Rows"]![0]!["Codes"] = Convert.ToBase64String([254, 192, 0]);
+            File.WriteAllText(path, json.ToJsonString());
+            Assert.Throws<InvalidDataException>(() => LocalVectorCollection.Open(path, recipe, model));
+        }
+        finally { Directory.Delete(directory, recursive: true); }
+    }
+
+    [Fact]
     public async Task RejectsChangedSourcesAndEncoderAndKeepsPreviousIndexOnFailedRebuild()
     {
         string directory = Directory.CreateTempSubdirectory().FullName;

@@ -22,12 +22,12 @@ public sealed record VectorBuildRecipe(VectorModel Model, string Preparation, Ve
 /// <summary>A cosine similarity and a reference back to the original chunk.</summary>
 public sealed record VectorMatch(VectorSource Source, double Score, string Text);
 
-/// <summary>A persistent exact cosine index for small local collections. The caller owns source text and its recipe.</summary>
+/// <summary>An exhaustive cosine search over quantized passages in a small local collection.</summary>
 public sealed class LocalVectorCollection
 {
     private sealed record Row(string Id, double Scale, byte[] Codes);
-    private sealed record IndexFile(string Format, string RecipeHash, Row[] Rows);
-    private const string Format = "aikernel-int8-cosine-v1";
+    private sealed record IndexFile(string Format, string Checksum, Row[] Rows);
+    private const string Format = "aikernel-int8-cosine-v2";
     private readonly VectorBuildRecipe recipe;
     private readonly Row[] rows;
 
@@ -38,6 +38,8 @@ public sealed class LocalVectorCollection
         Func<string, CancellationToken, Task<string>> readSource,
         Func<string, CancellationToken, Task<float[]>> embedDocument, CancellationToken cancellationToken = default)
     {
+        ArgumentNullException.ThrowIfNull(readSource);
+        ArgumentNullException.ThrowIfNull(embedDocument);
         recipe = Validate(recipe, encoder);
         path = Path.GetFullPath(path);
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
@@ -59,7 +61,10 @@ public sealed class LocalVectorCollection
         try
         {
             await using (var output = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
-                await JsonSerializer.SerializeAsync(output, new IndexFile(Format, Digest(recipe), rows), cancellationToken: cancellationToken).ConfigureAwait(false);
+            {
+                await JsonSerializer.SerializeAsync(output, new IndexFile(Format, Checksum(recipe, rows), rows), cancellationToken: cancellationToken).ConfigureAwait(false);
+                output.Flush(flushToDisk: true);
+            }
             cancellationToken.ThrowIfCancellationRequested();
             File.Move(temp, path, overwrite: true);
         }
@@ -73,7 +78,7 @@ public sealed class LocalVectorCollection
         recipe = Validate(recipe, encoder);
         using var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
         var index = JsonSerializer.Deserialize<IndexFile>(file);
-        if (index is null || index.Format != Format || index.RecipeHash != Digest(recipe) || index.Rows?.Length != recipe.Sources.Length)
+        if (index is null || index.Format != Format || index.Rows?.Length != recipe.Sources.Length)
             throw new InvalidDataException("Index does not match its build recipe. Rebuild from the recorded sources.");
         for (int i = 0; i < index.Rows.Length; i++)
         {
@@ -81,9 +86,11 @@ public sealed class LocalVectorCollection
                 throw new InvalidDataException("Index source order is invalid. Rebuild the index.");
             var row = index.Rows[i];
             if (!double.IsFinite(row.Scale) || row.Scale <= 0 || row.Codes?.Length != encoder.Dimensions ||
-                row.Codes.Contains(byte.MaxValue) || row.Codes.All(x => x == 127))
+                row.Codes.Contains(byte.MaxValue) || !row.Codes.Any(x => x is 0 or 254))
                 throw new InvalidDataException("Invalid quantized vector. Rebuild from the source recipe.");
         }
+        if (index.Checksum != Checksum(recipe, index.Rows))
+            throw new InvalidDataException("Index checksum differs from the recipe or vectors. Rebuild from the recorded sources.");
         return new(recipe, index.Rows);
     }
 
@@ -91,6 +98,7 @@ public sealed class LocalVectorCollection
     public async Task<IReadOnlyList<VectorMatch>> SearchAsync(VectorModel encoder, float[] query, int limit,
         Func<string, CancellationToken, Task<string>> readSource, CancellationToken cancellationToken = default)
     {
+        ArgumentNullException.ThrowIfNull(readSource);
         CheckModel(recipe.Model, encoder);
         ArgumentOutOfRangeException.ThrowIfLessThan(limit, 1);
         double queryNorm = Norm(query, encoder.Dimensions);
@@ -143,8 +151,31 @@ public sealed class LocalVectorCollection
             throw new InvalidDataException($"Encoder mismatch. Expected {expected}; received {actual}. Use the recorded encoder or rebuild a new collection.");
     }
 
-    private static string Digest(VectorBuildRecipe recipe) =>
-        Convert.ToHexStringLower(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(recipe)));
+    // v2 uses BinaryWriter's length-prefixed UTF-8 strings and little-endian primitive encoding.
+    private static string Checksum(VectorBuildRecipe recipe, Row[] rows)
+    {
+        using var hash = SHA256.Create();
+        using var sink = new CryptoStream(Stream.Null, hash, CryptoStreamMode.Write);
+        using (var writer = new BinaryWriter(sink, Encoding.UTF8, leaveOpen: true))
+        {
+            writer.Write(Format);
+            writer.Write(recipe.Model.Id);
+            writer.Write(recipe.Model.Revision);
+            writer.Write(recipe.Model.Dimensions);
+            writer.Write(recipe.Preparation);
+            writer.Write(recipe.Quantization);
+            writer.Write(rows.Length);
+            for (int i = 0; i < rows.Length; i++)
+            {
+                writer.Write(recipe.Sources[i].Id);
+                writer.Write(recipe.Sources[i].Sha256);
+                writer.Write(rows[i].Scale);
+                writer.Write(rows[i].Codes);
+            }
+        }
+        sink.FlushFinalBlock();
+        return Convert.ToHexStringLower(hash.Hash!);
+    }
 
     private static void VerifyText(VectorSource source, string text)
     {
