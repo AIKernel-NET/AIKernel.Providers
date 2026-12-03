@@ -26,6 +26,8 @@ public sealed class LocalVectorCollectionTests
             json["Rows"]![0]!["Codes"] = Convert.ToBase64String([254, 192, 0]);
             File.WriteAllText(path, json.ToJsonString());
             Assert.Throws<InvalidDataException>(() => LocalVectorCollection.Open(path, recipe, model));
+            File.WriteAllText(path, "{");
+            Assert.Contains("Rebuild", Assert.Throws<InvalidDataException>(() => LocalVectorCollection.Open(path, recipe, model)).Message);
         }
         finally { Directory.Delete(directory, recursive: true); }
     }

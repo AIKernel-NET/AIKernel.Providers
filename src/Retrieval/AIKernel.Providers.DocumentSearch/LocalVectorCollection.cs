@@ -77,7 +77,12 @@ public sealed class LocalVectorCollection
     {
         recipe = Validate(recipe, encoder);
         using var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
-        var index = JsonSerializer.Deserialize<IndexFile>(file);
+        IndexFile? index;
+        try { index = JsonSerializer.Deserialize<IndexFile>(file); }
+        catch (JsonException error)
+        {
+            throw new InvalidDataException("Invalid index JSON. Rebuild from the recorded sources and recipe.", error);
+        }
         if (index is null || index.Format != Format || index.Rows?.Length != recipe.Sources.Length)
             throw new InvalidDataException("Index does not match its build recipe. Rebuild from the recorded sources.");
         for (int i = 0; i < index.Rows.Length; i++)
