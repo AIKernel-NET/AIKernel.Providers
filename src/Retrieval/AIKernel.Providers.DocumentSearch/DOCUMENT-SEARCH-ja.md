@@ -27,3 +27,5 @@ foreach (var hit in hits)
 ホストが `Source` と `document_sha256` を承認済みの文書版と照合し、確認した `RawData` をホスト定義のキーで `CouncilEvaluationRequest.InputFacts` に入れます。提案本文は別の引数で渡し、参照先とハッシュは監査用に保管します。必要な根拠が欠けている場合は、そのキーを `BonsaiCtgEvidenceRequirements` の `Unavailable` とします。`RelevanceScore` は検索語の一致率です。
 
 [Published-scope retrieval / 番組・人物・公開版の指定](SCOPED-SEARCH.md)
+
+[手元の資料からナレッジDBを作る](https://github.com/AIKernel-NET/AIKernel.NET/blob/dev/docs/tutorials/local-knowledge-db-jp.md)

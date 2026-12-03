@@ -58,3 +58,5 @@ float[] vector = result.Items[0].Dense!;
 ```
 
 The available model accepts text and returns dense FP32 vectors. Requests for reduced dimensions, sparse output and unsupported modalities fail with provider error codes. Oversized batches and texts also fail. Inference observes cancellation. An instance without an initialized model has an empty model list and reports `provider.model_not_registered` for embedding requests.
+
+[Build a searchable knowledge database from your documents](https://github.com/AIKernel-NET/AIKernel.NET/blob/dev/docs/tutorials/local-knowledge-db.md)

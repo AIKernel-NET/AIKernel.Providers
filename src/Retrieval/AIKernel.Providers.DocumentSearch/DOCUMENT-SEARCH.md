@@ -25,3 +25,5 @@ The defaults inspect at most 2,048 entries and read at most 256 documents, 1 MiB
 For CTG, the host can compare the returned source and document digest with an approved revision, then put `hit.RawData` under a host-owned key in `CouncilEvaluationRequest.InputFacts`. Keep the proposal in its own argument and retain the source fields and digest with the audit record. Mark missing or unapproved evidence as `Unavailable` in `BonsaiCtgEvidenceRequirements`. The retrieval score measures keyword coverage only.
 
 [Published-scope retrieval / 番組・人物・公開版の指定](SCOPED-SEARCH.md)
+
+[Build a searchable knowledge database from your documents](https://github.com/AIKernel-NET/AIKernel.NET/blob/dev/docs/tutorials/local-knowledge-db.md)

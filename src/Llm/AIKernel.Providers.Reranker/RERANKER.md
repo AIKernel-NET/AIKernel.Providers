@@ -51,3 +51,5 @@ var bestCandidateIndex = result.Scores.Items[0].Index;
 ```
 
 Check `GetCapabilityDescriptor()` for model registration, effective limits, CPU precision and score semantics. Scores are model-specific and have no declared numeric range. An empty query or candidate list, or `TopK` outside the candidate count, fails with `provider.invalid_request`. Cancellation throws `OperationCanceledException` without returning partial results.
+
+[Build a searchable knowledge database from your documents](https://github.com/AIKernel-NET/AIKernel.NET/blob/dev/docs/tutorials/local-knowledge-db.md)
