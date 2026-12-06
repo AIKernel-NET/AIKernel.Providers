@@ -1,9 +1,9 @@
 # AIKernel.Providers
 
-The official provider packages are published in the `0.3.x` series. Distributed, Flux, Flux.Cuda, and Image are `0.3.1.1`. The other current provider packages from this repository are `0.3.0.1`.
+The official 0.4.0 provider packages target .NET 11. Choose a model or service in the [guide by use case](https://aikernel.net/en/guides/0-4-0/).
 
 
-0.3.x · [Run the HTTP/MCP notes sample](samples/DistributedApplication/README.en.md)
+[Run the HTTP/MCP notes sample](samples/DistributedApplication/README.en.md)
 
 CUDA Driver compatibility: [migration and compatibility](docs/CUDA-DRIVER-MIGRATION.md).
 
@@ -26,10 +26,7 @@ assemble concrete OS-style drivers, external model providers, local runtimes,
 and standard host services without moving provider-specific logic into the
 kernel runtime.
 
-AIKernel also provides an official AIOS distribution, codenamed
-**AIKernel.Monolith**. Monolith has begun development as the standard AIOS that
-will integrate the SDK layers, including official provider drivers, after the
-0.1.x line stabilizes.
+Install the [AIKernel.Monolith 0.0.0 preview for Linux x64](https://aikernel.net/en/guides/0-4-0/monolith/) from the official signed catalog using aik CLI 0.4.0.
 
 ## Repository Role
 
@@ -48,7 +45,7 @@ repository keeps only driver implementations such as CPU/CUDA compute,
 standard file systems, logging drivers, process supervisor drivers, network
 drivers, schedulers, and profilers.
 
-The current SDK line is 0.3.x. The commands below pin the published base versions. When using a patch, use its exact dependency versions together. The [installation guide](https://aikernel.net/docs/operations/PACKAGE_INSTALLATION_GUIDE/) lists published versions.
+The commands below install version 0.4.0. See the [installation guide](https://aikernel.net/docs/operations/PACKAGE_INSTALLATION_GUIDE/) for dependencies by task.
 
 ## Concept Elevation
 
@@ -71,9 +68,9 @@ manifest validation before enabling live endpoints, credentials, local model
 runtimes, or native drivers.
 
 ```bash
-dotnet add package AIKernel.Providers.Standard --version 0.3.0.1
-dotnet add package AIKernel.Providers.ChatOpenAI --version 0.3.0.1
-dotnet add package AIKernel.Providers.MicrosoftAI --version 0.3.0.1
+dotnet add package AIKernel.Providers.Standard --version 0.4.0
+dotnet add package AIKernel.Providers.ChatOpenAI --version 0.4.0
+dotnet add package AIKernel.Providers.MicrosoftAI --version 0.4.0
 ```
 
 Use `AIKernel.Providers.Standard` for OS driver surfaces. Add LLM, chat,
@@ -161,10 +158,9 @@ extension surface; it does not currently ship a separate manifest file.
 
 ## Python Wrapper Reference
 
-`aikernel-providers` is the reserved Python wrapper name for the official
-extension provider set.
+The published `aikernel-providers` package exposes the official providers to Python.
 
-See [PyPI](https://pypi.org/project/aikernel-providers/) for available Python wrapper versions. The NuGet instructions here are for .NET.
+For Python 3.10 or later, install [aikernel-providers 0.4.0](https://pypi.org/project/aikernel-providers/0.4.0/).
 
 It exposes the C# provider contract boundary as Python objects and helper
 functions:
@@ -229,16 +225,16 @@ Common package metadata is centralized in `Directory.Build.props`.
 For .NET hosts during public release:
 
 ```bash
-dotnet add package AIKernel.Providers.ChatOpenAI --version 0.3.0.1
-dotnet add package AIKernel.Providers.ChatHistory --version 0.3.0.1
-dotnet add package AIKernel.Providers.Substrate --version 0.3.0.1
-dotnet add package AIKernel.Providers.Council --version 0.3.0.1
-dotnet add package AIKernel.Providers.Audio --version 0.3.0.1
-dotnet add package AIKernel.Providers.Compute --version 0.3.0.1
-dotnet add package AIKernel.Providers.CudaCompute --version 0.3.0.1
-dotnet add package AIKernel.Providers.DynamicPipelineCompiler --version 0.3.0.1
-dotnet add package AIKernel.Providers.LocalLlm --version 0.1.6
-dotnet add package AIKernel.Providers.MicrosoftAI --version 0.3.0.1
+dotnet add package AIKernel.Providers.ChatOpenAI --version 0.4.0
+dotnet add package AIKernel.Providers.ChatHistory --version 0.4.0
+dotnet add package AIKernel.Providers.Substrate --version 0.4.0
+dotnet add package AIKernel.Providers.Council --version 0.4.0
+dotnet add package AIKernel.Providers.Audio --version 0.4.0
+dotnet add package AIKernel.Providers.Compute --version 0.4.0
+dotnet add package AIKernel.Providers.CudaCompute --version 0.4.0
+dotnet add package AIKernel.Providers.DynamicPipelineCompiler --version 0.4.0
+dotnet add package AIKernel.Providers.LocalLlm --version 0.4.0
+dotnet add package AIKernel.Providers.MicrosoftAI --version 0.4.0
 ```
 
 See the [installation guide](https://aikernel.net/docs/operations/PACKAGE_INSTALLATION_GUIDE/) for additional Providers and their published versions.

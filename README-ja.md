@@ -1,9 +1,9 @@
 # AIKernel.Providers
 
-公式Providerの現行系列は `0.3.x` です。Distributed、Flux、Flux.Cuda、Image は `0.3.1.1`、このリポジトリのその他の現行Providerは `0.3.0.1` です。
+公式 Provider の NuGet 0.4.0 は .NET 11 向けです。対応するモデルやサービスは[用途別ガイド](https://aikernel.net/guides/0-4-0/)で選べます。
 
 
-0.3.x · [HTTPとMCPから同じメモを操作する](samples/DistributedApplication/README.md)
+[HTTPとMCPから同じメモを操作する](samples/DistributedApplication/README.md)
 
 CUDA Driverの互換性：[移行と互換性](docs/CUDA-DRIVER-MIGRATION.md)。
 
@@ -24,9 +24,7 @@ AIOS SDK において、AIKernel.Providers は driver model layer です。具�
 OS-style driver、外部 model Provider、local runtime、標準 host service を組み合わせ、
 Provider 固有の logic を kernel runtime に戻さずに独自の AIOS を構築できます。
 
-AIKernel には、公式 AIOS ディストリビューションである **AIKernel.Monolith** もあります。
-Monolith は 0.1.x 系の安定化後に、公式 Provider driver を含む SDK layer を
-統合する標準 AIOS として開発が開始されています。
+Linux x64 向けの [AIKernel.Monolith 0.0.0 プレビュー](https://aikernel.net/guides/0-4-0/monolith/) は、aik CLI 0.4.0 で公式の署名付きカタログから導入できます。
 
 ## リポジトリの役割
 
@@ -39,7 +37,7 @@ module として読み込まれることを想定しています。AIKernel.Core
 AIKernel.Abstractions が定義する contract boundary を維持しながら、capability
 descriptor と invocation surface を公開します。
 
-現在の SDK 系列は 0.3.x です。以下のコマンドは公開済みの基準版を指定します。パッチ版を使うときは、参照するパッケージをそのパッチの固定依存に揃えてください。版の一覧は[パッケージ導入ガイド](https://aikernel.net/docs/operations/PACKAGE_INSTALLATION_GUIDE-jp/)で確認できます。
+以下のコマンドは公開済みの 0.4.0 を指定します。[パッケージ導入ガイド](https://aikernel.net/docs/operations/PACKAGE_INSTALLATION_GUIDE-jp/)に用途別の依存関係があります。
 
 リリースノート:
 
@@ -53,9 +51,9 @@ credential、local model runtime、native driver を有効化する前に、ま�
 manifest の検証から始めます。
 
 ```bash
-dotnet add package AIKernel.Providers.Standard --version 0.3.0.1
-dotnet add package AIKernel.Providers.ChatOpenAI --version 0.3.0.1
-dotnet add package AIKernel.Providers.MicrosoftAI --version 0.3.0.1
+dotnet add package AIKernel.Providers.Standard --version 0.4.0
+dotnet add package AIKernel.Providers.ChatOpenAI --version 0.4.0
+dotnet add package AIKernel.Providers.MicrosoftAI --version 0.4.0
 ```
 
 OS driver surface が必要な場合は `AIKernel.Providers.Standard` を使用します。LLM、
@@ -144,10 +142,9 @@ MicrosoftAIProvider は managed package と dependency-injection extension surfa
 
 ## Python Wrapper 参照
 
-`aikernel-providers` は、公式拡張 Provider セット向けに予約している Python
-wrapper 名です。
+`aikernel-providers` は、公式 Provider を Python から扱うための公開パッケージです。
 
-Python ラッパーの公開版は [PyPI](https://pypi.org/project/aikernel-providers/) で確認できます。上記の NuGet 手順は .NET 向けです。
+Python 3.10 以上では [aikernel-providers 0.4.0](https://pypi.org/project/aikernel-providers/0.4.0/) を使用します。
 
 C# Provider contract boundary を Python object と helper function として公開します。
 
@@ -210,16 +207,16 @@ dotnet test AIKernel.Providers.slnx
 .NET host では、公開後に NuGet package を使用します。
 
 ```bash
-dotnet add package AIKernel.Providers.ChatOpenAI --version 0.3.0.1
-dotnet add package AIKernel.Providers.ChatHistory --version 0.3.0.1
-dotnet add package AIKernel.Providers.Substrate --version 0.3.0.1
-dotnet add package AIKernel.Providers.Council --version 0.3.0.1
-dotnet add package AIKernel.Providers.Audio --version 0.3.0.1
-dotnet add package AIKernel.Providers.Compute --version 0.3.0.1
-dotnet add package AIKernel.Providers.CudaCompute --version 0.3.0.1
-dotnet add package AIKernel.Providers.DynamicPipelineCompiler --version 0.3.0.1
-dotnet add package AIKernel.Providers.LocalLlm --version 0.1.6
-dotnet add package AIKernel.Providers.MicrosoftAI --version 0.3.0.1
+dotnet add package AIKernel.Providers.ChatOpenAI --version 0.4.0
+dotnet add package AIKernel.Providers.ChatHistory --version 0.4.0
+dotnet add package AIKernel.Providers.Substrate --version 0.4.0
+dotnet add package AIKernel.Providers.Council --version 0.4.0
+dotnet add package AIKernel.Providers.Audio --version 0.4.0
+dotnet add package AIKernel.Providers.Compute --version 0.4.0
+dotnet add package AIKernel.Providers.CudaCompute --version 0.4.0
+dotnet add package AIKernel.Providers.DynamicPipelineCompiler --version 0.4.0
+dotnet add package AIKernel.Providers.LocalLlm --version 0.4.0
+dotnet add package AIKernel.Providers.MicrosoftAI --version 0.4.0
 ```
 
 他の Provider と公開版は[パッケージ導入ガイド](https://aikernel.net/docs/operations/PACKAGE_INSTALLATION_GUIDE-jp/)をご覧ください。
