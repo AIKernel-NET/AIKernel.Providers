@@ -49,7 +49,7 @@ def load_image(path, width, height, device):
     with Image.open(path) as img:
         if img.format not in ("PNG","JPEG") or img.width*img.height > 16_777_216:
             raise ValueError("Unsupported start image")
-        rgb = img.convert("RGB").resize((width,height),Image.Resampling.BICUBIC)
+        rgb = img.convert("RGB").resize((width,height),Image.Resampling.LANCZOS)
     return torch.from_numpy(np.array(rgb)).permute(2,0,1).unsqueeze(0).to(device,torch.float32)/127.5-1
 
 
@@ -75,13 +75,17 @@ def generate(req, ck, start_image=None):
     sigmas = 5*sigmas/(1+4*sigmas)
     for i,(current,following) in enumerate(zip(sigmas[:-1],sigmas[1:])):
         t = torch.full((1,shape[2]*height*width//1024),current.item()*1000, device=ck.device)
+        model_input = x
         if first is not None:
-            x[:,:,:1] = first
+            model_input = x.float().clone()
+            model_input[:,:,:1] = first
             t[:,:height*width//1024] = 0
-        pair = x.to(ck.dtype).expand(2,-1,-1,-1,-1)
+        pair = model_input.to(ck.dtype).expand(2,-1,-1,-1,-1)
         positive,negative = predict(pair,t.expand(2,-1),context,ck).chunk(2)
-        flow = negative.float() + 5.*(positive.float()-negative.float())
-        x = x + (following-current).item()*flow
+        flow = negative + 5. * (positive - negative)
+        delta = (following - current).to(ck.device)
+        x = (x.float() + delta * flow).to(flow.dtype)
+    x = x.float()
     if first is not None:
         x[:,:,:1] = first
     decoded = vae.decode(x*std+mean)
@@ -124,7 +128,7 @@ def main():
         with output.open("rb") as f:
             digest = hashlib.file_digest(f,"sha256").hexdigest()
         print(json.dumps(dict(modelId=profile["modelId"],revision=profile["revision"],license=profile["license"],
-                              profileSha256=PROFILE_HASH,seed=req["seed"],recipe="wan22-flow-euler-shift5-cfg5",
+                              profileSha256=PROFILE_HASH,seed=req["seed"],recipe="wan22-flow-euler-shift5-cfg5-umt5-v3",
                               rawSha256=hashlib.sha256(rgb.tobytes()).hexdigest(),sha256=digest,
                               device=torch.cuda.get_device_name(device),deviceOrdinal=device.index,
                               peakCudaAllocatedBytes=torch.cuda.max_memory_allocated(device),

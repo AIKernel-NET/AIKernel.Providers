@@ -5,3 +5,4 @@ tokenizers==0.22.2
 Pillow==11.3.0
 pythonnet==3.0.5
 imageio-ffmpeg==0.8.1
+ftfy==6.3.1
