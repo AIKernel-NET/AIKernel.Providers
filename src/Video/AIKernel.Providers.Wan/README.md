@@ -1,6 +1,6 @@
 # Wan 2.2 video generation
 
-This development Provider accepts text or a single PNG/JPEG start image and returns a private H.264 clip with a JSON provenance record. Its engine implements UMT5, the TI2V diffusion transformer, the shifted flow-Euler sampler and the Wan video autoencoder. The evaluation profile uses four denoising steps and classifier-free guidance 5. Use the steps setting to select a different number of steps.
+This development Provider accepts text or a single PNG/JPEG start image and returns a private H.264 clip with a JSON provenance record. Its engine implements UMT5, the TI2V diffusion transformer, the shifted flow-Euler sampler and the Wan video autoencoder. The short production preset uses 640 x 352 pixels, 17 frames at 24 fps, 20 flow-Euler steps, shift 5, guidance 5 and an empty negative prompt. Set these values when creating the request. Reserve the 192 x 128, four-step fixture for smoke tests.
 
 ## Local setup
 
@@ -20,11 +20,13 @@ var provider = new WanVideoProvider(settings);
 var result = await provider.GenerateAsync(new VideoGenerationRequest
 {
     Prompt = "A warm paper lantern sways slowly over a dark blue lake.",
-    Seed = 72121, Width = 192, Height = 128, Frames = 9, FramesPerSecond = 8, SamplingSteps = 4
+    Seed = 72121, Width = 640, Height = 352, Frames = 17, FramesPerSecond = 24, SamplingSteps = 20
 }, cancellationToken);
 ```
 
 Set `StartFrame` to encoded image bytes for image-to-video. Read `VideoPath`, `VideoSha256` and `ProvenancePath` from the returned result. An error or cancellation before completion leaves no committed clip. Provision a private output directory because provenance contains the prompt. The peak CUDA allocator metric excludes the CUDA context and the separate driver page arena.
+
+The 17-frame preset yields about 0.71 seconds of footage. An RTX 3080 Ti using an 8 GiB process budget took about 45 minutes for the measured lantern engine run after model verification. Review motion per clip. Geometry, duration and step count changed together in the comparison. The upstream 1280 x 704, 121-frame, 50-step configuration exceeds the current Provider pixel-frame limit.
 
 ## Placement and model scope
 
