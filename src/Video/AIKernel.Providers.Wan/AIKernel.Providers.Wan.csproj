@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <PackageValidationBaselineVersion />
+    <IsPackable>false</IsPackable>
+    <WanContractsProject Condition="'$(WanContractsProject)' == ''">$(MSBuildThisFileDirectory)../../../../AIKernel.NET/src/AIKernel.Contracts.Video/AIKernel.Contracts.Video.csproj</WanContractsProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Runtime/**" />
+    <None Remove="Runtime/**" />
+    <ProjectReference Include="$(WanContractsProject)" />
+    <ProjectReference Include="Runtime/Wan.Runtime.csproj" />
+    <None Update="engine/*.py;engine/*.json" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="engine/wan-ti2v-5b.json" LogicalName="AIKernel.Wan.Profile" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,7 @@
+# Install the CUDA 12.8 build of torch from the upstream PyTorch wheel index.
+torch==2.10.0
+numpy==2.2.6
+tokenizers==0.22.2
+Pillow==11.3.0
+pythonnet==3.0.5
+imageio-ffmpeg==0.8.1
