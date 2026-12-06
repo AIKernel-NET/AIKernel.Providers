@@ -78,7 +78,7 @@ public sealed class LocalLlmBoundaryTests
         var descriptor = provider.ToCapabilityDescriptor();
         Assert.Equal("local-llm", descriptor.CapabilityId);
         Assert.Equal("host-selected", descriptor.Version);
-        Assert.Equal(new Version(0, 1, 4, 0), typeof(Provider).Assembly.GetName().Version);
+        Assert.Equal(new Version(0, 4, 0, 0), typeof(Provider).Assembly.GetName().Version);
     }
 
     private static CapabilityInvocationRequest Request(string operation) => new(

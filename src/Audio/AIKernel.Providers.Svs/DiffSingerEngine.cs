@@ -40,6 +40,9 @@ public sealed class DiffSingerEngine(string pythonExecutable, string workerScrip
     /// <inheritdoc/>
     public async Task<SvsRenderResult> RenderAsync(SvsRenderRequest request, CancellationToken token)
     {
+        token.ThrowIfCancellationRequested();
+        if (!SvsRegistration.HasReviewedTerms(request.Singer))
+            throw new SvsException("SVS_LICENSE_DENIED", "Registration requires a reviewed license record.");
         await CheckAssetsAsync(request.Singer,token);
         var info = new ProcessStartInfo(pythonExecutable) { UseShellExecute=false, CreateNoWindow=true,
             RedirectStandardInput=true, RedirectStandardOutput=true };

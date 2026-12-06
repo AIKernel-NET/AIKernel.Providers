@@ -1,11 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageVersion>0.3.0</PackageVersion>
+    <PackageVersion>0.4.0</PackageVersion>
     <Version>$(PackageVersion)</Version>
-    <FileVersion>0.3.0.0</FileVersion>
+    <FileVersion>0.4.0.0</FileVersion>
     <InformationalVersion>$(PackageVersion)</InformationalVersion>
-    <DistributedContractVersion>[0.3.0]</DistributedContractVersion>
-    <PackageReleaseNotes>Uses the pinned AIKernel 0.3.0 dependency set.</PackageReleaseNotes>
+    <DistributedContractVersion>[0.4.0]</DistributedContractVersion>
+    <PackageReleaseNotes>Uses the pinned AIKernel 0.4.0 dependency set.</PackageReleaseNotes>
     <Title>AIKernel.Providers.Substrate</Title>
     <PackageId>AIKernel.Providers.Substrate</PackageId>
     <Description>EN: Pure managed provider manifest, registry, and deterministic routing substrate for AIKernel.Providers.

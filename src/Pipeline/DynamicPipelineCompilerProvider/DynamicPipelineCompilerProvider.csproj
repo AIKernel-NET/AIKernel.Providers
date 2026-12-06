@@ -1,10 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageVersion>0.3.0</PackageVersion>
+    <PackageVersion>0.4.0</PackageVersion>
     <Version>$(PackageVersion)</Version>
-    <FileVersion>0.3.0.0</FileVersion>
+    <FileVersion>0.4.0.0</FileVersion>
     <InformationalVersion>$(PackageVersion)</InformationalVersion>
-    <PackageReleaseNotes>Uses the pinned AIKernel 0.3.0 dependency set.</PackageReleaseNotes>
+    <PackageReleaseNotes>Uses the pinned AIKernel 0.4.0 dependency set.</PackageReleaseNotes>
     <Title>AIKernel.Providers.DynamicPipelineCompiler</Title>
     <PackageId>AIKernel.Providers.DynamicPipelineCompiler</PackageId>
     <Description>EN: Official AIKernel.NET extension provider for dynamic semantic pipeline compilation.
@@ -13,11 +13,11 @@ JA: 動的 semantic pipeline compile を AIKernel 上で扱うための AIKernel
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="AIKernel.Common" Version="[0.3.0]" />
-    <PackageReference Include="AIKernel.Core" Version="[0.3.0]" />
-    <PackageReference Include="AIKernel.Abstractions" Version="[0.3.0]" />
-    <PackageReference Include="AIKernel.Dtos" Version="[0.3.0]" />
-    <PackageReference Include="AIKernel.Enums" Version="[0.3.0]" />
+    <PackageReference Include="AIKernel.Common" Version="[0.4.0]" />
+    <PackageReference Include="AIKernel.Core" Version="[0.4.0]" />
+    <PackageReference Include="AIKernel.Abstractions" Version="[0.4.0]" />
+    <PackageReference Include="AIKernel.Dtos" Version="[0.4.0]" />
+    <PackageReference Include="AIKernel.Enums" Version="[0.4.0]" />
   </ItemGroup>
 
   <ItemGroup>

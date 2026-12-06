@@ -2,10 +2,10 @@
   <PropertyGroup>
     <PackageId>AIKernel.Providers.Flux.Cuda</PackageId>
     <Title>AIKernel FLUX Image Editing Provider for CUDA</Title>
-    <PackageVersion>0.3.1</PackageVersion>
+    <PackageVersion>0.4.0</PackageVersion>
     <Version>$(PackageVersion)</Version>
-    <AssemblyVersion>0.1.5.0</AssemblyVersion>
-    <FileVersion>0.3.1.0</FileVersion>
+    <AssemblyVersion>0.4.0.0</AssemblyVersion>
+    <FileVersion>0.4.0.0</FileVersion>
     <InformationalVersion>$(PackageVersion)</InformationalVersion>
     <PackageValidationBaselineVersion>0.1.5</PackageValidationBaselineVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -18,8 +18,8 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Condition="'$(FluxContractSource)' != ''" Include="$(FluxContractSource)" />
-    <PackageReference Condition="'$(FluxContractSource)' == ''" Include="AIKernel.Contracts.Images" Version="[0.3.1]" />
-    <PackageReference Condition="'$(AIKernelKernelSourceProject)' == ''" Include="AIKernel.Kernel" Version="[0.3.0.1]" />
+    <PackageReference Condition="'$(FluxContractSource)' == ''" Include="AIKernel.Contracts.Images" Version="[0.4.0]" />
+    <PackageReference Condition="'$(AIKernelKernelSourceProject)' == ''" Include="AIKernel.Kernel" Version="[0.4.0]" />
     <ProjectReference Condition="'$(AIKernelKernelSourceProject)' != ''" Include="$(AIKernelKernelSourceProject)" />
     <Compile Include="../AIKernel.Providers.Flux/FluxImageProvider.cs" Link="FluxCudaImageProvider.cs" />
     <Compile Include="../AIKernel.Providers.Flux/FluxCheckpointPages.cs" Link="FluxCheckpointPages.cs" />

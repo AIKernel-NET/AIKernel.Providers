@@ -31,9 +31,10 @@ public sealed class LocalRerankerProvider : IRerankerProvider, IAsyncDisposable
         new ReadOnlyDictionary<string, string>(new Dictionary<string, string>());
 
     private readonly LocalRerankerSettings settings;
-    private readonly string? modelDirectory;
+    private sealed record LoadedModel(string Directory, MiniLmModel Engine);
+    private readonly RerankerRegistration registration;
     private readonly SemaphoreSlim gate = new(1, 1);
-    private MiniLmModel? model;
+    private LoadedModel? model;
     private bool disposed;
 
     /// <summary>[EN] Creates a provider with the supplied settings. [JA] 指定した設定でProviderを生成します。</summary>
@@ -42,7 +43,7 @@ public sealed class LocalRerankerProvider : IRerankerProvider, IAsyncDisposable
         ArgumentNullException.ThrowIfNull(settings);
         settings.Validate();
         this.settings = settings;
-        modelDirectory = string.IsNullOrWhiteSpace(settings.ModelDirectory) ? null : Path.GetFullPath(settings.ModelDirectory);
+        registration = new RerankerRegistration(settings);
     }
 
     /// <inheritdoc />
@@ -54,7 +55,13 @@ public sealed class LocalRerankerProvider : IRerankerProvider, IAsyncDisposable
     /// <inheritdoc />
     public string Version => global::AIKernel.Providers.ProviderBuildVersion.Value;
 
-    private bool Available => Volatile.Read(ref model) is not null;
+    private MiniLmModel? ApprovedModel()
+    {
+        var loaded = Volatile.Read(ref model);
+        return loaded is not null && RerankerRegistration.SamePath(loaded.Directory, registration.ApprovedDirectory()) ? loaded.Engine : null;
+    }
+
+    private bool Available => ApprovedModel() is not null;
 
     /// <inheritdoc />
     public Task<bool> IsAvailableAsync() => Task.FromResult(Available);
@@ -120,12 +127,17 @@ public sealed class LocalRerankerProvider : IRerankerProvider, IAsyncDisposable
         try
         {
             ObjectDisposedException.ThrowIf(disposed, this);
-            if (model is not null || modelDirectory is null)
-                return;
+            var directory = registration.ApprovedDirectory();
+            if (model is not null && RerankerRegistration.SamePath(model.Directory, directory)) return;
+            Interlocked.Exchange(ref model, null)?.Engine.Dispose();
+            if (directory is null) return;
             try
             {
-                var loaded = await Task.Run(() => new MiniLmModel(modelDirectory, settings.CpuThreads)).ConfigureAwait(false);
-                Volatile.Write(ref model, loaded);
+                var loaded = await Task.Run(() => new MiniLmModel(directory, settings.CpuThreads)).ConfigureAwait(false);
+                if (RerankerRegistration.SamePath(directory, registration.ApprovedDirectory()))
+                    Volatile.Write(ref model, new LoadedModel(directory, loaded));
+                else
+                    loaded.Dispose();
             }
             catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException
                 or OnnxRuntimeException or TokenizerLoadFileException)
@@ -152,7 +164,7 @@ public sealed class LocalRerankerProvider : IRerankerProvider, IAsyncDisposable
         try
         {
             ObjectDisposedException.ThrowIf(disposed, this);
-            var loaded = model ?? throw NotRegistered();
+            var loaded = ApprovedModel() ?? throw NotRegistered();
             var texts = Validate(request, cancellationToken);
             return await Task.Run(() => ScoreCandidates(loaded, request.Query, texts, request.TopK, cancellationToken),
                 cancellationToken).ConfigureAwait(false);
@@ -243,7 +255,7 @@ public sealed class LocalRerankerProvider : IRerankerProvider, IAsyncDisposable
         try
         {
             disposed |= permanent;
-            Interlocked.Exchange(ref model, null)?.Dispose();
+            Interlocked.Exchange(ref model, null)?.Engine.Dispose();
         }
         finally
         {

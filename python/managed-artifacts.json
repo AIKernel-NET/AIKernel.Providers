@@ -1,0 +1,110 @@
+{
+  "module": "aikernel_providers",
+  "assemblies": [
+    {
+      "package": "aikernel.abstractions",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Abstractions.dll",
+      "packageSha256": "6cb5f9337b18a7cd54bfdba3210f62ba68889f4f421cdc2785f3af6ee02dba93",
+      "sha256": "3ae873024d38558bc0752a269b13f32f4efd92aa4fa852a3b3b1a159d933469e"
+    },
+    {
+      "package": "aikernel.common",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Common.dll",
+      "packageSha256": "113b9e768985e3f3774505dbf2fbc54a58047d28a05935c13a5aebdd9e32a278",
+      "sha256": "9d4f57b03ae67ee579e2af6083d2a919e574fa18f5abf66356653e9900b1ca22"
+    },
+    {
+      "package": "aikernel.core",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Core.dll",
+      "packageSha256": "b7b9c28297e1fe328f22b5f441c285889a606e14b6eb6f0a294c58824552dc9b",
+      "sha256": "d2cf7f718c8ef6aed576ea4651db9fcedb72389a8542b40425e97067d7087c89"
+    },
+    {
+      "package": "aikernel.dtos",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Dtos.dll",
+      "packageSha256": "d566f533fc83be2c5242f4913372e4219206995132360eee8bfa7dd170d41c95",
+      "sha256": "4e96a87db0f451f076874c90586d39ff28b378a1288e21664939d4fe5414d7b4"
+    },
+    {
+      "package": "aikernel.enums",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Enums.dll",
+      "packageSha256": "24946e905f1d552e4e8a5eef4684c0db5b0de2198c787a973fde6afe4d2acbe6",
+      "sha256": "e16423b0e939a2de05dbc01ae69c734ae3ec7725add3975c410700bd6949e5c2"
+    },
+    {
+      "package": "aikernel.kernel",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Kernel.dll",
+      "packageSha256": "f6c44cc01ea15c05de6fdca03fea26ae3a92366d9a20aa511f01c468fbbf3f1a",
+      "sha256": "06edf51451eb6f7e59c7363eeadb063a16bd663f63bc738b2ebe049346f34dc0"
+    },
+    {
+      "package": "aikernel.providers.chathistory",
+      "version": "0.4.0",
+      "member": "lib/net11.0/ChatHistoryProvider.dll",
+      "packageSha256": "178c000b2de8023a164d9cae207a4491192b24513315990b767163ba111955f5",
+      "sha256": "f2b2d7f0944373c58a9abe6424876adb9cd7de5bba303b03676c10490d363afd"
+    },
+    {
+      "package": "aikernel.providers.chatopenai",
+      "version": "0.4.0",
+      "member": "lib/net11.0/ChatOpenAIProvider.dll",
+      "packageSha256": "ce06df75998f4c7b488a9601a7c537a51542752d5886b45bf0e38931a021f557",
+      "sha256": "fb726409523ae7c68569674270658b3bdf4a222b0f1e6e4a783cc61165603853"
+    },
+    {
+      "package": "aikernel.providers.compute",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Providers.Compute.dll",
+      "packageSha256": "36996c7462a20ebbd8242d196158e2e6ab4dc0e426b4631fc10c3ddcd7e17282",
+      "sha256": "ab3ba31baced4e9198571feb9904cfbf9bf810a848331c1e652be04f8459ee3f"
+    },
+    {
+      "package": "aikernel.providers.cudacompute",
+      "version": "0.4.0",
+      "member": "lib/net11.0/CudaComputeProvider.dll",
+      "packageSha256": "72048a8385fb58a65a6e61d3f1a0ec405da01c3275648b91f10d6e44af35abf9",
+      "sha256": "cc6f7ba60c2976970eb5b550e28d24f10f2eb047b6a7ccf5645e7b1c80318c24"
+    },
+    {
+      "package": "aikernel.providers.dynamicpipelinecompiler",
+      "version": "0.4.0",
+      "member": "lib/net11.0/DynamicPipelineCompilerProvider.dll",
+      "packageSha256": "be3dd837b5882d68b1ef7284e9cc8f466ab36eddc0aeff8528092b0c6429134a",
+      "sha256": "ffd0a6581e162bf44d3dcd259b20d7fd1f2f55b6b01602c38721042d5bf023ce"
+    },
+    {
+      "package": "aikernel.providers.localllm",
+      "version": "0.4.0",
+      "member": "lib/net11.0/LocalLlmProvider.dll",
+      "packageSha256": "b66f312c526672746f8677656e29e7878bf5286d23fdde6dec202dbfd660c6e1",
+      "sha256": "ed0c205f0708fc8039051c5d23ddf29f5a255bf39d30540d699298ba19bb501e"
+    },
+    {
+      "package": "aikernel.providers.microsoftai",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Providers.MicrosoftAI.dll",
+      "packageSha256": "b21fb6c819e946ed70c77eb9507532f35f3ecc582c859d3d155efa69d8d065f4",
+      "sha256": "9d857103d8e5af978d10655b0d219d9664d2563e7e0cbfea58e696bd6b1e6379"
+    },
+    {
+      "package": "aikernel.providers.standard",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Providers.Standard.dll",
+      "packageSha256": "80efaaf3be20c4468a22e2e1f51476d49e9c9bc1f74efd248f58332738709004",
+      "sha256": "1f75eb5659dc89cfc1475ec3dc62cdcb13e4d51a0286aaf54501f7674b3fa4f4"
+    },
+    {
+      "package": "aikernel.providers.substrate",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Providers.Substrate.dll",
+      "packageSha256": "285842a934c4d3b5992272e6748509b56db73264ed3d3ce53a4eb14c5ccf9c20",
+      "sha256": "2f5a1838e5ab9cca254cd3fb8df7f0bb76f638ce76b434e318db40571a27ac20"
+    }
+  ]
+}

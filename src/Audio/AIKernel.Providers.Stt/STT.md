@@ -6,6 +6,10 @@
 
 Download [ggml-small.bin](https://huggingface.co/ggerganov/whisper.cpp/blob/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small.bin) and set `ModelPath` to its local path. Initialization verifies the file length and SHA-256. The model is distributed separately from the package.
 
+For the 0.4.0 candidate, set `SpeechRecognition:RegistrationRoot` or `AIKERNEL_STANDARD_MODEL_CONFIG_ROOT` to the operator-owned directory. Set `PYTHONPATH` to the matching Monolith StandardModels directory. Run `python whisper_register.py verify --config-root <root> --snapshot <model-directory>`, then have the operator run `python whisper_register.py approve --config-root <root>`. The receipt records the upstream revision, model digest and CPU placement. `revoke` prevents further recognition. If ModelPath is specified, it must match the approved snapshot.
+
+Streaming accepts signed little-endian, mono, 16 kHz PCM. `StreamWindowSeconds` (2–30, default 8) controls the finalization boundary. Set `EmitPartials` to obtain a provisional decode halfway through each window. Segment times are relative to the start of the stream. External VAD is available for batch WAV; streaming External raises `provider.unsupported_option` before enumerating either input. Fixed windows can split a word. The batch and stream recognition scores are measured separately.
+
 Use `LocalSpeechRecognitionSettings` directly or bind the host's `SpeechRecognition` section with `Microsoft.Extensions.Configuration.Binder`. Create a new provider instance to apply settings.
 
 ```json

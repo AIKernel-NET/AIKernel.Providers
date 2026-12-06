@@ -1,0 +1,15 @@
+/AIKernel.Abstractions.dll
+/AIKernel.Common.dll
+/AIKernel.Core.dll
+/AIKernel.Dtos.dll
+/AIKernel.Enums.dll
+/AIKernel.Kernel.dll
+/AIKernel.Providers.Compute.dll
+/AIKernel.Providers.MicrosoftAI.dll
+/AIKernel.Providers.Standard.dll
+/AIKernel.Providers.Substrate.dll
+/ChatHistoryProvider.dll
+/ChatOpenAIProvider.dll
+/CudaComputeProvider.dll
+/DynamicPipelineCompilerProvider.dll
+/LocalLlmProvider.dll

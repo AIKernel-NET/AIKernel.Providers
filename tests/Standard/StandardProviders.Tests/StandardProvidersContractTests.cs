@@ -30,14 +30,27 @@ public sealed class StandardProvidersContractTests
     }
 
     [Fact]
-    public async Task ZipSessionPublishesOnlyReadCapabilities()
+    public async Task ZipSessionRejectsMutationsAndPreservesArchiveBytes()
     {
-        var zip = new ZipFileSystemProvider("unused.zip") { CredentialValidator = _ => true };
-        await using var handle = await zip.OpenSessionAsync(new Credentials());
-        Assert.IsAssignableFrom<IReadableVfsSession>(handle);
-        Assert.IsAssignableFrom<INavigableVfsSession>(handle);
-        Assert.False(handle is IWritableVfsSession);
-        Assert.False(handle is IDeletableVfsSession);
+        var path = Path.GetTempFileName();
+        try
+        {
+            using (var stream = File.Create(path))
+            using (var archive = new System.IO.Compression.ZipArchive(stream, System.IO.Compression.ZipArchiveMode.Create))
+            using (var writer = new StreamWriter(archive.CreateEntry("keep.txt").Open()))
+                writer.Write("keep");
+            var before = await File.ReadAllBytesAsync(path);
+            var zip = new ZipFileSystemProvider(path) { CredentialValidator = _ => true };
+            await using var session = await zip.OpenSessionAsync(new Credentials());
+            await Assert.ThrowsAsync<NotSupportedException>(() => session.WriteFileAsync("new.txt", [1]));
+            await Assert.ThrowsAsync<NotSupportedException>(() => session.DeleteAsync("keep.txt"));
+            Assert.Equal(before, await File.ReadAllBytesAsync(path));
+            Assert.Equal("keep", await (await session.ReadFileAsync("keep.txt")).ReadAsTextAsync());
+        }
+        finally
+        {
+            File.Delete(path);
+        }
     }
 
     [Fact]

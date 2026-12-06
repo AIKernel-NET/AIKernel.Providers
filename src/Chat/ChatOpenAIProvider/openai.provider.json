@@ -1,7 +1,7 @@
 {
   "providerId": "openai.chat",
   "name": "Chat OpenAI",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "assembly": "ChatOpenAIProvider.dll",
   "capabilities": [
     "chat.completion",

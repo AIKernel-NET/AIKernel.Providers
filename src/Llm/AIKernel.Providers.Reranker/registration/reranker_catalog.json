@@ -1,0 +1,25 @@
+[
+  {
+    "modelId": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+    "profileOnly": false,
+    "source": "https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/tree/1427fd652930e4ba29e8149678df786c240d8825",
+    "rom": {
+      "Metadata": {
+        "family": "mmarco-reranker",
+        "placement": "cpu"
+      }
+    },
+    "files": {
+      "model.onnx": {
+        "size": 470883696,
+        "sha256": "3e9a03ed1e966f7c5288dd4230e3d6a9bf5e3a170a06f1f4241c5bca12c6487c"
+      },
+      "tokenizer.json": {
+        "size": 17082660,
+        "sha256": "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626"
+      }
+    },
+    "profileSha256": "4bbf08867336262d23a5cdcde7c9136042ef7f30e6a1a5d8f71957cce59a7c8e"
+  }
+]

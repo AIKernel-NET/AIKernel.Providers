@@ -12,10 +12,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
-_PROVIDER_PACKAGE_VERSION = "0.1.4"
-_CONTRACT_PACKAGE_VERSION = "0.1.4"
-_CORE_PACKAGE_VERSION = "0.1.4"
-_MICROSOFT_AI_ABSTRACTIONS_VERSION = "10.6.0"
+_PROVIDER_PACKAGE_VERSION = "0.4.0"
+_CONTRACT_PACKAGE_VERSION = "0.4.0"
+_CORE_PACKAGE_VERSION = "0.4.0"
+_MICROSOFT_AI_ABSTRACTIONS_VERSION = "10.8.3"
 _MICROSOFT_EXTENSIONS_VERSION = "10.0.8"
 _ASSEMBLIES = (
     "AIKernel.Abstractions.dll",
@@ -32,12 +32,7 @@ _ASSEMBLIES = (
     "LocalLlmProvider.dll",
     "AIKernel.Providers.MicrosoftAI.dll",
     "Microsoft.Extensions.AI.Abstractions.dll",
-    "Microsoft.Extensions.Configuration.Abstractions.dll",
-    "Microsoft.Extensions.DependencyInjection.Abstractions.dll",
-    "Microsoft.Extensions.Hosting.Abstractions.dll",
-    "Microsoft.Extensions.Logging.Abstractions.dll",
     "Microsoft.Extensions.Logging.dll",
-    "Microsoft.Extensions.Options.dll",
     "Microsoft.Extensions.Options.ConfigurationExtensions.dll",
 )
 _ASSEMBLY_PACKAGES = {
@@ -55,12 +50,7 @@ _ASSEMBLY_PACKAGES = {
     "LocalLlmProvider.dll": ("AIKernel.Providers.LocalLlm", _PROVIDER_PACKAGE_VERSION),
     "AIKernel.Providers.MicrosoftAI.dll": ("AIKernel.Providers.MicrosoftAI", _PROVIDER_PACKAGE_VERSION),
     "Microsoft.Extensions.AI.Abstractions.dll": ("Microsoft.Extensions.AI.Abstractions", _MICROSOFT_AI_ABSTRACTIONS_VERSION),
-    "Microsoft.Extensions.Configuration.Abstractions.dll": ("Microsoft.Extensions.Configuration.Abstractions", _MICROSOFT_EXTENSIONS_VERSION),
-    "Microsoft.Extensions.DependencyInjection.Abstractions.dll": ("Microsoft.Extensions.DependencyInjection.Abstractions", _MICROSOFT_EXTENSIONS_VERSION),
-    "Microsoft.Extensions.Hosting.Abstractions.dll": ("Microsoft.Extensions.Hosting.Abstractions", _MICROSOFT_EXTENSIONS_VERSION),
-    "Microsoft.Extensions.Logging.Abstractions.dll": ("Microsoft.Extensions.Logging.Abstractions", _MICROSOFT_EXTENSIONS_VERSION),
     "Microsoft.Extensions.Logging.dll": ("Microsoft.Extensions.Logging", _MICROSOFT_EXTENSIONS_VERSION),
-    "Microsoft.Extensions.Options.dll": ("Microsoft.Extensions.Options", _MICROSOFT_EXTENSIONS_VERSION),
     "Microsoft.Extensions.Options.ConfigurationExtensions.dll": (
         "Microsoft.Extensions.Options.ConfigurationExtensions",
         _MICROSOFT_EXTENSIONS_VERSION,
@@ -178,13 +168,13 @@ def _source_build_roots() -> tuple[Path, ...]:
     return tuple(
         path
         for path in (
-            repository_root / "src" / "Standard" / "AIKernel.Providers.Standard" / "bin" / "Release" / "net10.0",
-            repository_root / "src" / "Chat" / "ChatHistoryProvider" / "bin" / "Release" / "net10.0",
-            repository_root / "src" / "Compute" / "CudaComputeProvider" / "bin" / "Release" / "net10.0",
-            repository_root / "src" / "Chat" / "ChatOpenAIProvider" / "bin" / "Release" / "net10.0",
-            repository_root / "src" / "Llm" / "LocalLlmProvider" / "bin" / "Release" / "net10.0",
-            repository_root / "src" / "Llm" / "MicrosoftAIProvider" / "bin" / "Release" / "net10.0",
-            repository_root / "src" / "Pipeline" / "DynamicPipelineCompilerProvider" / "bin" / "Release" / "net10.0",
+            repository_root / "src" / "Standard" / "AIKernel.Providers.Standard" / "bin" / "Release" / "net11.0",
+            repository_root / "src" / "Chat" / "ChatHistoryProvider" / "bin" / "Release" / "net11.0",
+            repository_root / "src" / "Compute" / "CudaComputeProvider" / "bin" / "Release" / "net11.0",
+            repository_root / "src" / "Chat" / "ChatOpenAIProvider" / "bin" / "Release" / "net11.0",
+            repository_root / "src" / "Llm" / "LocalLlmProvider" / "bin" / "Release" / "net11.0",
+            repository_root / "src" / "Llm" / "MicrosoftAIProvider" / "bin" / "Release" / "net11.0",
+            repository_root / "src" / "Pipeline" / "DynamicPipelineCompilerProvider" / "bin" / "Release" / "net11.0",
         )
         if path.exists()
     )
@@ -202,7 +192,7 @@ def _resolve_nuget_assembly(name: str) -> Path | None:
         return None
 
     package_root = _nuget_root() / package.lower() / version / "lib"
-    for framework in ("net10.0", "net9.0", "net8.0", "netstandard2.1", "netstandard2.0"):
+    for framework in ("net11.0", "net11.0", "net9.0", "net8.0", "netstandard2.1", "netstandard2.0"):
         candidate = package_root / framework / name
         if candidate.exists():
             return candidate

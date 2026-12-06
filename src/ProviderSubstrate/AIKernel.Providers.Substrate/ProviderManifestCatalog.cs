@@ -35,6 +35,7 @@ public sealed class ProviderManifestCatalog
         ProviderManifestValidator validator)
         : this((IProviderManifestLoader)loader, validator) { }
 
+    /// <summary>Uses the supplied loader to read manifests and the configurable validator to check them before inclusion.</summary>
     public ProviderManifestCatalog(IProviderManifestLoader loader, IConfiguredManifestValidator validator)
     {
         _loader = loader ?? throw new ArgumentNullException(nameof(loader));

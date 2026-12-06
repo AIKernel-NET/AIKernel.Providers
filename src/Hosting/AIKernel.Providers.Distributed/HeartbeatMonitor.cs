@@ -7,14 +7,22 @@ using AIKernel.Dtos.Hosting;
 
 namespace AIKernel.Providers.Distributed;
 
+/// <summary>Probes registered servers, verifies heartbeat identities, and retains the latest observation for each profile.</summary>
+/// <param name="profiles">Registry of the profiles to probe and source of change notifications.</param>
+/// <param name="client">Client used to request the heartbeat relative to each registered API.</param>
+/// <param name="interval">Delay between probe rounds; defaults to fifteen seconds.</param>
+/// <param name="timeout">Per-profile heartbeat deadline; defaults to four seconds.</param>
 public sealed class HeartbeatMonitor(IConnectionProfileStore profiles, IConnectionClient client,
     TimeSpan? interval = null, TimeSpan? timeout = null) : IHeartbeatProvider
 {
     private readonly ConcurrentDictionary<Guid, HeartbeatObservation> observations = new();
+    /// <summary>Raised when the monitor records a connection state, including the initial connecting state.</summary>
     public event Action<HeartbeatObservation>? Changed;
+    /// <summary>Returns the cached observation for the server, or an unchecked observation if none is available.</summary>
     public HeartbeatObservation Get(Guid serverId) => observations.GetValueOrDefault(serverId)
         ?? new(serverId, ConnectionState.Unchecked, null, null);
 
+    /// <summary>Checks registered profiles repeatedly until canceled. A registry change wakes the monitor before the next scheduled round.</summary>
     public async Task MonitorAsync(CancellationToken cancellationToken)
     {
         var wake = System.Threading.Channels.Channel.CreateBounded<bool>(1);

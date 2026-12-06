@@ -4,6 +4,8 @@ using System.Text.Json;
 
 namespace AIKernel.Providers.Distributed;
 
+/// <summary>Validates and transfers connection descriptors. Off-loopback HTTP requires explicit opt-in; the MCP address must belong to the advertised API.</summary>
+/// <param name="allowPlainHttp">When true, permits HTTP for non-loopback advertised endpoints.</param>
 public sealed class ConnectionFiles(bool allowPlainHttp = false) : IConnectionDescriptorProvider
 {
     internal Uri Base(string value)
@@ -16,6 +18,7 @@ public sealed class ConnectionFiles(bool allowPlainHttp = false) : IConnectionDe
         return new Uri(uri.AbsoluteUri.TrimEnd('/') + "/");
     }
 
+    /// <summary>Validates the schema, server identity, token format, and endpoint addresses before returning the credential-free profile.</summary>
     public ConnectionProfile Validate(ConnectionDescriptor descriptor)
     {
         if (descriptor.SchemaVersion != 1 || string.IsNullOrWhiteSpace(descriptor.Service) ||
@@ -29,6 +32,7 @@ public sealed class ConnectionFiles(bool allowPlainHttp = false) : IConnectionDe
         return new(id, descriptor.Name, descriptor.Service, api, mcp);
     }
 
+    /// <summary>Reads and validates a connection descriptor from a JSON stream, rejecting input larger than 16 KiB.</summary>
     public ConnectionDescriptor Read(Stream input)
     {
         using var buffer = new MemoryStream();
@@ -47,6 +51,7 @@ public sealed class ConnectionFiles(bool allowPlainHttp = false) : IConnectionDe
         return descriptor;
     }
 
+    /// <summary>Validates the descriptor before writing the credential-bearing connection file.</summary>
     public void Export(string path, ConnectionDescriptor descriptor)
     {
         Validate(descriptor);

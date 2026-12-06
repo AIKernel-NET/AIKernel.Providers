@@ -4,7 +4,7 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="AIKernel.Providers.Stt" Version="[0.1.4]" />
+    <PackageReference Include="AIKernel.Providers.Stt" Version="[0.4.0]" />
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
 </Project>

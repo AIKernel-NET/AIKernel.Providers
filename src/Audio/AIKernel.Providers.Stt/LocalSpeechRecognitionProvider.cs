@@ -10,7 +10,7 @@ using AIKernel.Dtos.Routing;
 namespace AIKernel.Providers.Stt;
 
 /// <summary>[EN] Local CPU WAV transcription with the pinned multilingual Whisper small. [JA] 固定版の多言語Whisper smallを使うCPU文字起こし。</summary>
-public sealed class LocalSpeechRecognitionProvider : ISpeechRecognitionProvider, IAsyncDisposable
+public sealed partial class LocalSpeechRecognitionProvider : ISpeechRecognitionProvider, IStreamingSpeechTranscriptionProvider, IAsyncDisposable
 {
     private const string LocalId = "asr.local";
     private const string WaveMediaType = "audio/wav";
@@ -29,7 +29,8 @@ public sealed class LocalSpeechRecognitionProvider : ISpeechRecognitionProvider,
         new ReadOnlyDictionary<string, string>(new Dictionary<string, string>());
 
     private readonly LocalSpeechRecognitionSettings settings;
-    private readonly string? modelPath;
+    private readonly WhisperRegistration registration;
+    private string? loadedPath;
     private readonly SemaphoreSlim gate = new(1, 1);
     private WhisperModel? model;
     private bool disposed;
@@ -40,7 +41,7 @@ public sealed class LocalSpeechRecognitionProvider : ISpeechRecognitionProvider,
         ArgumentNullException.ThrowIfNull(settings);
         settings.Validate();
         this.settings = settings;
-        modelPath = string.IsNullOrWhiteSpace(settings.ModelPath) ? null : Path.GetFullPath(settings.ModelPath);
+        registration = new(settings);
     }
 
     /// <inheritdoc />
@@ -52,7 +53,7 @@ public sealed class LocalSpeechRecognitionProvider : ISpeechRecognitionProvider,
     /// <inheritdoc />
     public string Version => global::AIKernel.Providers.ProviderBuildVersion.Value;
 
-    private bool Available => Volatile.Read(ref model) is not null;
+    private bool Available => Volatile.Read(ref model) is not null && loadedPath is { } path && path == registration.GetModelPath();
 
     /// <inheritdoc />
     public Task<bool> IsAvailableAsync() => Task.FromResult(Available);
@@ -81,7 +82,7 @@ public sealed class LocalSpeechRecognitionProvider : ISpeechRecognitionProvider,
             ModelIds = available ? ModelIds : [],
             InputModalities = [ProviderModality.Audio],
             ExecutionTargets = [ExecutionTarget.Cpu],
-            Modes = ExecutionMode.Single,
+            Modes = ExecutionMode.Single | ExecutionMode.Streaming,
             Precisions = ["FP16"],
             Memory = new() { WorkingSetBytes = 950_000_000 + monoBytes, Basis = "estimated" },
             Limits = new() { MaxItemsPerRequest = 1, MaxRequestBytes = settings.MaxRequestBytes },
@@ -91,7 +92,8 @@ public sealed class LocalSpeechRecognitionProvider : ISpeechRecognitionProvider,
                 SupportsLanguageDetection = true,
                 TimestampGranularities = [TimestampGranularity.None, TimestampGranularity.Segment],
                 AcceptedMediaTypes = DataTypes,
-                VadModes = [VadMode.Off],
+                AcceptedPcmFormats = [StreamFormat],
+                VadModes = [VadMode.Off, VadMode.External],
                 MaxAudioDuration = settings.MaxAudioDuration
             },
             Metadata = available ? Provenance : NoMetadata
@@ -105,11 +107,19 @@ public sealed class LocalSpeechRecognitionProvider : ISpeechRecognitionProvider,
         try
         {
             ObjectDisposedException.ThrowIf(disposed, this);
+            var modelPath = registration.GetModelPath();
+            if (model is not null && loadedPath != modelPath)
+            {
+                model.Dispose();
+                model = null;
+                loadedPath = null;
+            }
             if (model is not null || modelPath is null)
                 return;
             try
             {
                 var loaded = await Task.Run(() => new WhisperModel(modelPath)).ConfigureAwait(false);
+                loadedPath = modelPath;
                 Volatile.Write(ref model, loaded);
             }
             catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException or
@@ -139,9 +149,9 @@ public sealed class LocalSpeechRecognitionProvider : ISpeechRecognitionProvider,
         try
         {
             ObjectDisposedException.ThrowIf(disposed, this);
-            var loaded = model ?? throw NotRegistered();
+            var loaded = Available ? model! : throw NotRegistered();
             var wave = await Pcm16Wave.ReadAsync(request.Audio, settings, cancellationToken).ConfigureAwait(false);
-            return await Task.Run(() => Recognize(loaded, wave, language, request.Timestamps, cancellationToken),
+            return await Task.Run(() => Recognize(loaded, wave, language, request.Timestamps, request.SpeechRegions, cancellationToken),
                 cancellationToken).ConfigureAwait(false);
         }
         finally
@@ -151,10 +161,12 @@ public sealed class LocalSpeechRecognitionProvider : ISpeechRecognitionProvider,
     }
 
     private TranscriptionResult Recognize(WhisperModel loaded, Pcm16Wave wave, string? language,
-        TimestampGranularity? timestamps, CancellationToken ct)
+        TimestampGranularity? timestamps, IReadOnlyList<SpeechRegion>? regions, CancellationToken ct)
     {
         TranscriptionSegment[] segments = [];
-        if (wave.Samples.AsSpan().ContainsAnyExcept(0f))
+        if (regions is not null)
+            segments = RecognizeRegions(loaded, wave, regions, ref language, ct);
+        else if (wave.Samples.AsSpan().ContainsAnyExcept(0f))
         {
             segments = loaded.Transcribe(wave, language, settings.CpuThreads, ct, out language);
             if (segments.Length != 0 && !Languages.Contains(language))
@@ -172,6 +184,46 @@ public sealed class LocalSpeechRecognitionProvider : ISpeechRecognitionProvider,
         };
     }
 
+    private TranscriptionSegment[] RecognizeRegions(WhisperModel loaded, Pcm16Wave wave,
+        IReadOnlyList<SpeechRegion> regions, ref string? language, CancellationToken ct)
+    {
+        // At 16 kHz every sample has an exact integer timestamp in .NET ticks.
+        const long ticksPerSample = TimeSpan.TicksPerSecond / Pcm16Wave.ModelSampleRate;
+        var previousEnd = TimeSpan.Zero;
+        var spans = new List<(int Start, int End)>();
+        foreach (var region in regions)
+        {
+            ct.ThrowIfCancellationRequested();
+            if (region is null || region.Start < previousEnd || region.Start >= region.End || region.End > wave.Duration)
+                throw Error(ProviderErrorCodes.InvalidRequest, "External speech regions must be ordered, disjoint and inside the audio.");
+            int start = (int)Math.Min(wave.Samples.Length, (region.Start.Ticks + ticksPerSample - 1) / ticksPerSample);
+            int end = (int)Math.Min(wave.Samples.Length, region.End.Ticks / ticksPerSample);
+            if (end > start)
+                spans.Add((start, end));
+            previousEnd = region.End;
+        }
+
+        var output = new List<TranscriptionSegment>();
+        foreach (var (start, end) in spans)
+        {
+            ct.ThrowIfCancellationRequested();
+            var samples = wave.Samples.AsSpan(start, end - start);
+            if (!samples.ContainsAnyExcept(0f))
+                continue;
+            var clip = new Pcm16Wave(samples.ToArray(), TimeSpan.FromTicks((end - start) * ticksPerSample));
+            var parts = loaded.Transcribe(clip, language, settings.CpuThreads, ct, out var detected);
+            if (parts.Length == 0)
+                continue;
+            if (!Languages.Contains(detected))
+                throw UnknownLanguage();
+            language ??= detected;
+            var offset = TimeSpan.FromTicks(start * ticksPerSample);
+            foreach (var part in parts)
+                output.Add(part with { Index = output.Count, Start = offset + part.Start, End = offset + part.End });
+        }
+        return output.ToArray();
+    }
+
     private static string? ResolveLanguage(string? language) => language?.ToLowerInvariant() switch
     {
         null => null,
@@ -183,10 +235,10 @@ public sealed class LocalSpeechRecognitionProvider : ISpeechRecognitionProvider,
     private static void ValidateOptions(TranscriptionRequest request)
     {
         if (request.SpeechRegions is not null && request.Vad != VadMode.External ||
-            request.Vad == VadMode.External && request.SpeechRegions is not { Count: > 0 })
+            request.Vad == VadMode.External && request.SpeechRegions is null)
             throw Error(ProviderErrorCodes.InvalidRequest, "Speech regions are required only with external VAD.");
         if (request.Timestamps is not (null or TimestampGranularity.None or TimestampGranularity.Segment) ||
-            request.Vad is not (null or VadMode.Off))
+            request.Vad is not (null or VadMode.Off or VadMode.External))
             throw Error(ProviderErrorCodes.UnsupportedOption, "The requested timestamp or VAD mode is unsupported.");
         string? mediaType = request.Audio switch
         {

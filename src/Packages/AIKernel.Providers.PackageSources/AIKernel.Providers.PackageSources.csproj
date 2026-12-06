@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageValidationBaselineVersion />
+    <Description>HTTPS product catalogs and manifest-pinned NuGet packages and Python wheels.</Description>
+  </PropertyGroup>
+  <ItemGroup><PackageReference Include="NuGet.Versioning" Version="[7.0.0]" />
+    <PackageReference Include="AIKernel.Contracts.PackageManagement" Version="[0.4.0]" /></ItemGroup>
+</Project>

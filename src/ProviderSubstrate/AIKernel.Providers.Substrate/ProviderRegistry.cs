@@ -29,6 +29,7 @@ public sealed class ProviderRegistry
     public ProviderRegistry(ProviderManifestValidator validator)
         : this((IConfiguredManifestValidator)validator) { }
 
+    /// <summary>Uses the supplied validator to check descriptors against registry rules before registration.</summary>
     public ProviderRegistry(IConfiguredManifestValidator validator)
     {
         _validator = validator ?? throw new ArgumentNullException(nameof(validator));

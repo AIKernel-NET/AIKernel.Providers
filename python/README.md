@@ -80,3 +80,5 @@ See the repository documentation for the full package scope:
 
 - `docs/python/index.md`
 - `docs/providers/index.md`
+
+When building from a Git checkout, the first build restores the managed assemblies from NuGet.org and verifies their SHA-256 hashes. To run tests directly from the checkout, run `python restore_managed.py` in this directory first. Published wheels and source distributions contain the assemblies.

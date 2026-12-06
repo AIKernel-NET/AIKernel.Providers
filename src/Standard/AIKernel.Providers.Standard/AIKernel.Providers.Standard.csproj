@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageReleaseNotes>In 0.3.0, FileSystemProviderBase.OpenSessionAsync(IVfsCredentials) returns Task&lt;IVfsSessionHandle&gt;. Rebuild applications and providers compiled against the previous signature and use the appropriate capability interface for each operation.</PackageReleaseNotes>
-    <PackageVersion>0.3.0</PackageVersion>
+    <PackageReleaseNotes>OpenSessionAsync returns Task&lt;IVfsSession&gt; on .NET 11. Read-only sessions reject write and delete operations.</PackageReleaseNotes>
+    <PackageVersion>0.4.0</PackageVersion>
     <Version>$(PackageVersion)</Version>
-    <FileVersion>0.3.0.0</FileVersion>
+    <FileVersion>0.4.0.0</FileVersion>
     <InformationalVersion>$(PackageVersion)</InformationalVersion>
     <Title>AIKernel.Providers.Standard</Title>
     <PackageId>AIKernel.Providers.Standard</PackageId>
@@ -13,12 +13,12 @@ JA: compute、file system、logging、process supervision、event bus、network�
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="AIKernel.Core" Version="[0.3.0]" />
-    <PackageReference Include="AIKernel.Common" Version="[0.3.0]" />
-    <PackageReference Include="AIKernel.Abstractions" Version="[0.3.0]" />
-    <PackageReference Include="AIKernel.Dtos" Version="[0.3.0]" />
-    <PackageReference Include="AIKernel.Enums" Version="[0.3.0]" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.8" />
+    <PackageReference Include="AIKernel.Core" Version="[0.4.0]" />
+    <PackageReference Include="AIKernel.Common" Version="[0.4.0]" />
+    <PackageReference Include="AIKernel.Abstractions" Version="[0.4.0]" />
+    <PackageReference Include="AIKernel.Dtos" Version="[0.4.0]" />
+    <PackageReference Include="AIKernel.Enums" Version="[0.4.0]" />
+
   </ItemGroup>
 
   <ItemGroup>

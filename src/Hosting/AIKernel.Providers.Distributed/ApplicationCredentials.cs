@@ -16,6 +16,7 @@ public sealed class ApplicationCredentials : ISecureCredentialProvider, IRequest
         public override string ToString() => ServerId;
     }
 
+    /// <summary>Uses the specified directory for the persistent server identity and the optional secret source for client and worker credentials.</summary>
     public ApplicationCredentials(string directory, ISecureCredentialProvider? secretSource = null)
     {
         path = Path.Combine(directory, "server-access.json");
@@ -36,18 +37,22 @@ public sealed class ApplicationCredentials : ISecureCredentialProvider, IRequest
         return keys;
     }
 
+    /// <summary>Loads the persistent server ID, creating the identity file on first use if necessary.</summary>
     public string ServerId => Load().ServerId;
+    /// <summary>Reads the client bearer from the configured secret source for use in a connection export.</summary>
     public ValueTask<string> GetClientTokenAsync(CancellationToken ct) => secrets.GetSecretAsync("client", ct);
     private static string NewToken() => Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(32));
     private static bool ValidToken(string? value) => value is { Length: >= 32 and <= 1024 } &&
         value.All(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_');
 
+    /// <summary>Replaces both local bearer tokens while retaining the server ID. An external secret source must rotate its own credentials.</summary>
     public void Rotate()
     {
         if (!ReferenceEquals(secrets, this)) throw new InvalidOperationException("Rotate credentials at the configured source.");
         PrivateFiles.Write(path, new Keys(ServerId, NewToken(), NewToken()));
     }
 
+    /// <summary>Reads the locally stored client or worker token selected by its credential key.</summary>
     public ValueTask<string> GetSecretAsync(string key, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -56,6 +61,7 @@ public sealed class ApplicationCredentials : ISecureCredentialProvider, IRequest
             _ => throw new KeyNotFoundException("Unknown credential identifier.") });
     }
 
+    /// <summary>Matches the bearer against distinct client and worker credentials and returns the corresponding scope, or null if neither matches.</summary>
     public async ValueTask<RequestIdentity?> ValidateAsync(string bearer, CancellationToken cancellationToken)
     {
         if (bearer.Length is < 32 or > 1024) return null;

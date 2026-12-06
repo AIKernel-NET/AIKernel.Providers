@@ -1,0 +1,21 @@
+[
+  {
+    "modelId": "openai/whisper-small",
+    "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+    "source": "https://huggingface.co/ggerganov/whisper.cpp/blob/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small.bin",
+    "profileOnly": false,
+    "rom": {
+      "Metadata": {
+        "family": "whisper",
+        "placement": "cpu"
+      }
+    },
+    "files": {
+      "ggml-small.bin": {
+        "sha256": "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b",
+        "size": 487601967
+      }
+    },
+    "profileSha256": "db1eb7605b8ff7553e251bcb76584586943650e1001f4f1c91ff59aba1d17c29"
+  }
+]

@@ -25,13 +25,18 @@ internal sealed class E5Model : IDisposable
     private readonly InferenceSession session;
     private readonly bool requiresTokenTypes;
 
-    internal E5Model(string directory, int cpuThreads)
+    internal E5Model(string directory, int cpuThreads, int? cudaOrdinal = null)
     {
         tokenizer = LoadTokenizer(directory);
         InferenceSession? opened = null;
         try
         {
             using var options = new SessionOptions { IntraOpNumThreads = cpuThreads, InterOpNumThreads = 1 };
+            if (cudaOrdinal is int ordinal)
+            {
+                options.AddSessionConfigEntry("session.disable_cpu_ep_fallback", "1");
+                options.AppendExecutionProvider_CUDA(ordinal);
+            }
             // ORT sees the exact bytes that passed the hash check.
             opened = new InferenceSession(ReadPinned(Path.Combine(directory, "model.onnx"), WeightsBytes, WeightsSha256), options);
             session = opened;

@@ -80,3 +80,5 @@ package scope の詳細は repository documentation を参照してください�
 
 - `docs/python/index-ja.md`
 - `docs/providers/index-ja.md`
+
+Git からの初回ビルドでは、NuGet.org から管理 DLL を取得して SHA-256 を照合します。このディレクトリで直接テストを実行する場合は、先に `python restore_managed.py` を実行してください。公開済み wheel とソース配布には DLL が同梱されています。

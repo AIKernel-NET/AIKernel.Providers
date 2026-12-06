@@ -41,7 +41,7 @@ public sealed class TtsCapabilityTests
 
         var descriptor = Assert.IsType<CapabilityModuleDescriptor>(await capabilities.ResolveAsync("tts", TestCancellation));
         Assert.Contains("tts.synthesize", descriptor.ProvidedOperations);
-        Assert.Equal("0.3.0", descriptor.Version);
+        Assert.Equal("0.4.0", descriptor.Version);
         ICapabilityModuleInvoker invoker = Assert.Single(providers.GetRegisteredInvokers());
         var result = await invoker.InvokeAsync(Request(), TestCancellation);
 

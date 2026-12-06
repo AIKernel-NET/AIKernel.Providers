@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageVersion>0.3.1-preview.1</PackageVersion>
+    <PackageVersion>0.4.0</PackageVersion>
     <Version>$(PackageVersion)</Version>
-    <AssemblyVersion>0.1.4.0</AssemblyVersion>
-    <FileVersion>0.3.1.0</FileVersion>
+    <AssemblyVersion>0.4.0.0</AssemblyVersion>
+    <FileVersion>0.4.0.0</FileVersion>
     <InformationalVersion>$(PackageVersion)</InformationalVersion>
     <PackageValidationBaselineVersion></PackageValidationBaselineVersion>
     <PackageReadmeFile>DOCUMENT-SEARCH.md</PackageReadmeFile>
@@ -12,9 +12,9 @@
     <PackageReleaseNotes>Adds source-bound local vector collections and aligns the contracts with the released E5 and reranker providers.</PackageReleaseNotes>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="AIKernel.Abstractions" Version="[0.3.0.1]" />
-    <PackageReference Include="AIKernel.Contracts.Reranking" Version="[0.3.0.1]" />
-    <PackageReference Include="AIKernel.Dtos" Version="[0.3.0.1]" />
+    <PackageReference Include="AIKernel.Abstractions" Version="[0.4.0]" />
+    <PackageReference Include="AIKernel.Contracts.Reranking" Version="[0.4.0]" />
+    <PackageReference Include="AIKernel.Dtos" Version="[0.4.0]" />
     <None Update="SCOPED-SEARCH.md" Pack="true" PackagePath="/" />
     <None Update="DOCUMENT-SEARCH.md" Pack="true" PackagePath="/" />
     <None Update="DOCUMENT-SEARCH-ja.md" Pack="true" PackagePath="/" />

@@ -6,6 +6,7 @@ using AIKernel.Abstractions.Providers;
 using AIKernel.Dtos.Providers;
 using AIKernel.Dtos.Providers.Reranking;
 using AIKernel.Providers.Reranker;
+using AIKernel.Providers.DocumentSearch;
 using Microsoft.Extensions.Configuration;
 
 if (args.Length != 2)
@@ -40,7 +41,7 @@ var settings = configuration.GetRequiredSection("Reranker").Get<LocalRerankerSet
 Require(settings.CpuThreads == 2 && settings.InferenceBatchSize == 4, "CPU and inference batch settings did not bind.");
 using var process = Process.GetCurrentProcess();
 
-await using var unregistered = new LocalRerankerProvider(new());
+await using var unregistered = new LocalRerankerProvider(new() { RegistrationRoot = Path.Combine(AppContext.BaseDirectory, "intentionally-unregistered") });
 await unregistered.InitializeAsync();
 Require(!await unregistered.IsAvailableAsync() && unregistered.GetCapabilityDescriptor().ModelIds.Count == 0, "An unregistered model was advertised.");
 
@@ -94,11 +95,25 @@ foreach (var test in cases)
     });
 }
 
-// An application retains its search records and resolves citations by the original indices.
-var hits = cases[0].Candidates.Select((excerpt, index) =>
-    new { Excerpt = excerpt, Source = new Uri($"https://example.test/doc/{index}") }).ToArray();
-var withSources = await provider.RerankAsync(Request(cases[0].Query, hits.Select(hit => hit.Excerpt)) with { TopK = 1 });
-Require(hits[withSources.Scores.Items.Single().Index].Source.AbsolutePath == "/doc/5", "Source index was lost.");
+// Follow the original rank index back to an actual document and line.
+var corpus = Directory.CreateTempSubdirectory("aikernel-reranker-sources-");
+try
+{
+    const string answer = "Paris is the capital of France.";
+    File.WriteAllText(Path.Combine(corpus.FullName, "capital.md"), answer);
+    File.WriteAllText(Path.Combine(corpus.FullName, "food.txt"), "France grows many different varieties of grapes.");
+    File.WriteAllText(Path.Combine(corpus.FullName, "coast.md"), "France has a long coastline.");
+    IRagSearchProvider search = new LocalDocumentSearchProvider(new DocumentSearchSettings { RootDirectory = corpus.FullName });
+    var hits = (await search.SearchAsync("France")).ToArray();
+    Require(hits.Length == 3, "The source corpus was not fully searchable.");
+    var ranked = await provider.RerankAsync(Request("What is the capital of France?", hits.Select(hit => hit.RawData)) with { TopK = 1 });
+    var best = hits[ranked.Scores.Items.Single().Index];
+    Require(best.Source == "capital.md#L1" && best.RawData == answer, "The original document citation or excerpt was lost.");
+}
+finally
+{
+    corpus.Delete(recursive: true);
+}
 
 await ExpectError(provider, simple with { Query = " " }, ProviderErrorCodes.InvalidRequest);
 await ExpectError(provider, simple with { Candidates = [] }, ProviderErrorCodes.InvalidRequest);

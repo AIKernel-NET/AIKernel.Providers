@@ -1,16 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <FileVersion>0.3.0.0</FileVersion>
-    <DistributedContractVersion>[0.3.0]</DistributedContractVersion>
+    <FileVersion>0.4.0.0</FileVersion>
+    <DistributedContractVersion>[0.4.0]</DistributedContractVersion>
     <PackageId>AIKernel.Providers.Cosmos</PackageId>
     <Version>$(PackageVersion)</Version>
-    <PackageVersion>0.3.0</PackageVersion>
+    <PackageVersion>0.4.0</PackageVersion>
     <InformationalVersion>$(PackageVersion)</InformationalVersion>
     <!-- First release of this package; there is no baseline package on NuGet. -->
     <PackageValidationBaselineVersion />
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageReleaseNotes>Uses the pinned AIKernel 0.3.0 dependency set. Contain host clock failures in the readiness error path. Return probe_failed without private details, preserve cancellation type/task state/caller token, revoke cached approval before fallback clock reads and retain stopped/quarantined state. Healthy-clock failure bytes, hash formulas, Scene v1, journal formats remain unchanged. Real deployment acceptance is pending.</PackageReleaseNotes>
+    <PackageReleaseNotes>Uses the pinned AIKernel 0.4.0 dependency set. Contain host clock failures in the readiness error path. Return probe_failed without private details, preserve cancellation type/task state/caller token, revoke cached approval before fallback clock reads and retain stopped/quarantined state. Healthy-clock failure bytes, hash formulas, Scene v1, journal formats remain unchanged. Real deployment acceptance is pending.</PackageReleaseNotes>
     <Description>Optional, authenticated scene observation jobs and NVIDIA Cosmos Reasoner transport. Does not execute proposed actions.</Description>
   </PropertyGroup>
   <ItemGroup>

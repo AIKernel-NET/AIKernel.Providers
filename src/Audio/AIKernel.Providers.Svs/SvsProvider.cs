@@ -43,28 +43,6 @@ public sealed class SvsProvider : IProvider, ICapabilityModuleInvoker
             throw new ArgumentException("Each singer and revision must be unique.");
     }
     private static bool Token(string? id) => id is {Length:>0 and <=96} && id.All(c=>char.IsAsciiLetterOrDigit(c)||c is '-' or '_' or '.');
-    private static bool HasTerms(SvsSinger singer)
-    {
-        if ((!singer.DevelopmentApproved && !singer.CommercialApproved) || string.IsNullOrWhiteSpace(singer.LicenseRecord)
-            || !Path.IsPathFullyQualified(singer.LicenseRecord)) return false;
-        try
-        {
-            using var file = File.OpenRead(singer.LicenseRecord);
-            if (file.Length is 0 or > 32768) return false;
-            using var document = JsonDocument.Parse(file);
-            var record = document.RootElement;
-            return record.GetProperty("state").GetString() == "reviewed"
-                && record.GetProperty("singer_id").GetString() == singer.Id
-                && record.GetProperty("revision").GetString() == singer.Revision
-                && record.GetProperty("manifest_sha256").GetString() == singer.ManifestSha256
-                && (!singer.DevelopmentApproved || record.GetProperty("development").GetBoolean())
-                && (!singer.CommercialApproved || record.GetProperty("commercial").GetBoolean())
-                && new[] { "weights", "dictionary", "vocoder" }.All(k =>
-                    !string.IsNullOrWhiteSpace(record.GetProperty("evidence").GetProperty(k).GetString()));
-        }
-        catch (Exception error) when (error is IOException or JsonException or InvalidOperationException
-            or KeyNotFoundException or UnauthorizedAccessException) { return false; }
-    }
     /// <inheritdoc/>
     public string ProviderId=>"svs";
     /// <inheritdoc/>
@@ -77,7 +55,7 @@ public sealed class SvsProvider : IProvider, ICapabilityModuleInvoker
     public CapabilityModuleDescriptor ToCapabilityDescriptor()=>new(ProviderId,Name,CapabilityModuleKind.ManagedAssembly,
         CapabilityInvocationMode.AssemblyReference,Version,typeof(SvsProvider).FullName,null,null,["svs.synthesize"],[],
         new Dictionary<string,string>{["format"]="audio/wav;pcm=24",["singers"]=_lifetime is null ? "" :
-            string.Join(",",_singers.Where(HasTerms).Select(s=>s.Id+"@"+s.Revision))});
+            string.Join(",",_singers.Where(SvsRegistration.HasReviewedTerms).Select(s=>s.Id+"@"+s.Revision))});
     /// <inheritdoc/>
     public async Task InitializeAsync()
     {
@@ -87,7 +65,7 @@ public sealed class SvsProvider : IProvider, ICapabilityModuleInvoker
             if (_lifetime is not null) return;
             foreach(var s in _singers)
             {
-                if (!HasTerms(s)) throw new SvsException("SVS_LICENSE_DENIED","Registration requires a reviewed license record.");
+                if (!SvsRegistration.HasReviewedTerms(s)) throw new SvsException("SVS_LICENSE_DENIED","Registration requires a reviewed license record.");
                 if (_engine is DiffSingerEngine) await DiffSingerEngine.CheckAssetsAsync(s,CancellationToken.None);
             }
             Directory.CreateDirectory(_store);
@@ -114,7 +92,7 @@ public sealed class SvsProvider : IProvider, ICapabilityModuleInvoker
         finally { _lifecycle.Release(); }
     }
     /// <inheritdoc/>
-    public Task<bool> IsAvailableAsync()=>Task.FromResult(_lifetime is not null && _engine.IsAvailable && _singers.Any(HasTerms));
+    public Task<bool> IsAvailableAsync()=>Task.FromResult(_lifetime is not null && _engine.IsAvailable && _singers.Any(SvsRegistration.HasReviewedTerms));
     /// <inheritdoc/>
     public async Task<ProviderHealthStatus> GetHealthAsync()=>new(await IsAvailableAsync(),"SVS engine and reviewed singer availability",DateTime.UtcNow,0);
 
@@ -166,7 +144,7 @@ public sealed class SvsProvider : IProvider, ICapabilityModuleInvoker
             if(singer is null) return Fail("SVS_UNKNOWN_REVISION","Unregistered revision.");
             var purpose=a.GetValueOrDefault("purpose","commercial");
             if(purpose is not ("commercial" or "development")) return Fail("SVS_INVALID_PURPOSE","Unknown purpose.");
-            if(!HasTerms(singer) || !(purpose=="development" ? singer.DevelopmentApproved : singer.CommercialApproved))
+            if(!SvsRegistration.HasReviewedTerms(singer) || !(purpose=="development" ? singer.DevelopmentApproved : singer.CommercialApproved))
                 return Fail("SVS_LICENSE_DENIED","No approval for this singer and purpose.");
             int seed=RandomNumberGenerator.GetInt32(int.MaxValue);
             if(a.TryGetValue("seed",out var value) && (!int.TryParse(value,NumberStyles.None,CultureInfo.InvariantCulture,out seed) || seed<0))
@@ -175,7 +153,7 @@ public sealed class SvsProvider : IProvider, ICapabilityModuleInvoker
             var notes=MusicScore.Parse(xml,a.GetValueOrDefault("lyrics_kana",""),a.GetValueOrDefault("part_id"));
             await _job.WaitAsync(token);
             acquired=true;
-            if (!HasTerms(singer)) return Fail("SVS_LICENSE_DENIED", "Approval changed while queued.");
+            if (!SvsRegistration.HasReviewedTerms(singer)) return Fail("SVS_LICENSE_DENIED", "Approval changed while queued.");
             var rendered=await _engine.RenderAsync(new(notes,singer,seed,stage),token);
             token.ThrowIfCancellationRequested();
             if(!Token(rendered.Engine) || rendered.SingerId!=singer.Id || rendered.Revision!=singer.Revision || rendered.Seed!=seed)
@@ -195,7 +173,7 @@ public sealed class SvsProvider : IProvider, ICapabilityModuleInvoker
                 ["channels"]=format.Channels.ToString(CultureInfo.InvariantCulture),["sample_frames"]=format.Frames.ToString(CultureInfo.InvariantCulture),
                 ["engine"]=rendered.Engine,["singer_id"]=rendered.SingerId,["model_revision"]=rendered.Revision,
                 ["seed"]=rendered.Seed.ToString(CultureInfo.InvariantCulture),["score_sha256"]=Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(xml)))};
-            if (!HasTerms(singer)) return Fail("SVS_LICENSE_DENIED", "Approval changed during rendering.");
+            if (!SvsRegistration.HasReviewedTerms(singer)) return Fail("SVS_LICENSE_DENIED", "Approval changed during rendering.");
             File.SetLastWriteTimeUtc(stage,now);
             token.ThrowIfCancellationRequested();
             File.Move(stage,Path.Combine(_store,id+".wav"));

@@ -73,7 +73,7 @@ public abstract class FileSystemProviderBase : StandardProviderBase, IFileSystem
         => Try.Run(() => List(path));
 
     /// <summary>[EN] Opens a VFS session for this file system provider. [JA] この file system Provider の VFS session を開きます。</summary>
-    public Task<IVfsSessionHandle> OpenSessionAsync(IVfsCredentials credentials)
+    public Task<IVfsSession> OpenSessionAsync(IVfsCredentials credentials)
     {
         ArgumentNullException.ThrowIfNull(credentials);
         if (CredentialValidator?.Invoke(credentials) != true)
@@ -82,7 +82,7 @@ public abstract class FileSystemProviderBase : StandardProviderBase, IFileSystem
     }
 
     /// <summary>Creates the authenticated session with the capabilities implemented by this store.</summary>
-    protected virtual IVfsSessionHandle CreateSession() => new WritableStandardSession(this);
+    protected virtual IVfsSession CreateSession() => new WritableStandardSession(this);
 
     /// <summary>[EN] Returns VFS health for the file-system alias contract. [JA] file-system alias contract 向けの VFS health を返します。</summary>
     async Task<VfsProviderHealth> IVfsProvider.GetHealthAsync()
@@ -94,7 +94,7 @@ public abstract class FileSystemProviderBase : StandardProviderBase, IFileSystem
         };
 }
 
-internal class StandardFileSystemVfsSession(FileSystemProviderBase provider) : IReadableVfsSession, INavigableVfsSession, IQueryableVfsSession
+internal class StandardFileSystemVfsSession(FileSystemProviderBase provider) : IVfsSession
 {
     private readonly FileSystemProviderBase _provider = provider ?? throw new ArgumentNullException(nameof(provider));
     /// <summary>
@@ -114,6 +114,15 @@ internal class StandardFileSystemVfsSession(FileSystemProviderBase provider) : I
     /// [EN] Documents this public package API member. [JA] ReadFileAsync を実行します。
     /// </summary>
 
+    public Task<IVfsFile> ReadFileAsync(string path)
+        => Task.FromResult<IVfsFile>(new StandardVfsFile(path, _provider.ReadBytes(path)));
+
+    public virtual Task WriteFileAsync(string path, byte[] content)
+        => Task.FromException(new NotSupportedException("This session does not support writing."));
+
+    public virtual Task DeleteAsync(string path)
+        => Task.FromException(new NotSupportedException("This session does not support deletion."));
+
     public Task<IReadableVfsFile> ReadReadableFileAsync(string path)
         => Task.FromResult<IReadableVfsFile>(new StandardVfsFile(path, _provider.ReadBytes(path)));
     /// <summary>
@@ -127,6 +136,9 @@ internal class StandardFileSystemVfsSession(FileSystemProviderBase provider) : I
     /// EN: Executes GetDirectoryAsync.
     /// [EN] Documents this public package API member. [JA] GetDirectoryAsync を実行します。
     /// </summary>
+
+    public Task<IVfsDirectory> GetDirectoryAsync(string path)
+        => Task.FromResult<IVfsDirectory>(new StandardVfsDirectory(path, _provider.List(path), _provider));
 
     public Task<INavigableVfsDirectory> GetNavigableDirectoryAsync(string path)
         => Task.FromResult<INavigableVfsDirectory>(new StandardVfsDirectory(path, _provider.List(path), _provider));
@@ -165,7 +177,7 @@ internal class StandardFileSystemVfsSession(FileSystemProviderBase provider) : I
 
 internal class WritableStandardSession(FileSystemProviderBase store) : StandardFileSystemVfsSession(store), IWritableVfsSession
 {
-    public Task WriteFileAsync(string path, byte[] content)
+    public override Task WriteFileAsync(string path, byte[] content)
     {
         store.WriteBytes(path, content);
         return Task.CompletedTask;
@@ -175,7 +187,7 @@ internal class WritableStandardSession(FileSystemProviderBase store) : StandardF
 internal sealed class MutableStandardSession(FileSystemProviderBase store, Action<string> delete)
     : WritableStandardSession(store), IDeletableVfsSession
 {
-    public Task DeleteAsync(string path)
+    public override Task DeleteAsync(string path)
     {
         delete(path);
         return Task.CompletedTask;
@@ -359,7 +371,7 @@ internal sealed class StandardVfsQueryResult(
 public sealed class MemoryFileSystemProvider : FileSystemProviderBase
 {
     /// <inheritdoc />
-    protected override IVfsSessionHandle CreateSession() => new MutableStandardSession(this, Delete);
+    protected override IVfsSession CreateSession() => new MutableStandardSession(this, Delete);
 
     private readonly ConcurrentDictionary<string, byte[]> _files = new(StringComparer.Ordinal);
 
@@ -446,7 +458,7 @@ public sealed class MemoryFileSystemProvider : FileSystemProviderBase
 public sealed class PhysicalFileSystemProvider : FileSystemProviderBase
 {
     /// <inheritdoc />
-    protected override IVfsSessionHandle CreateSession() => new MutableStandardSession(this, Delete);
+    protected override IVfsSession CreateSession() => new MutableStandardSession(this, Delete);
 
     /// <summary>[EN] Initializes the physical file system provider. [JA] physical file system Provider を初期化します。</summary>
     private readonly string? _root;
@@ -546,7 +558,7 @@ public sealed class PhysicalFileSystemProvider : FileSystemProviderBase
 public sealed class ZipFileSystemProvider : FileSystemProviderBase
 {
     /// <inheritdoc />
-    protected override IVfsSessionHandle CreateSession() => new StandardFileSystemVfsSession(this);
+    protected override IVfsSession CreateSession() => new StandardFileSystemVfsSession(this);
 
     private readonly string _zipPath;
 

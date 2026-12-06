@@ -1,0 +1,2 @@
+include managed-artifacts.json restore_managed.py
+recursive-include src/aikernel_providers/native *.dll *.json

@@ -120,5 +120,39 @@ public sealed class SvsCapabilityTests : IDisposable
         }
         finally {await p.ShutdownAsync();}
     }
+    [Fact]
+    public async Task DirectEngineRefusesBeforeOpeningModelAssets()
+    {
+        var singer = new SvsSinger("test", "A", root, "absent", false, false, "");
+        var engine = new DiffSingerEngine(Path.Combine(root, "absent-python"), Path.Combine(root, "absent-worker"));
+        var request = new SvsRenderRequest([], singer, 0, Path.Combine(root, "render.wav"));
+        var error = await Assert.ThrowsAsync<SvsException>(() => engine.RenderAsync(request, CT));
+        Assert.Equal("SVS_LICENSE_DENIED", error.Code);
+        Assert.False(File.Exists(request.OutputPath));
+    }
+
+    [Theory]
+    [InlineData("weights")]
+    [InlineData("dictionary")]
+    [InlineData("vocoder")]
+    public async Task DirectEngineRequiresEvidenceForEachAssetKind(string missing)
+    {
+        var evidence = new Dictionary<string,string>
+        {
+            ["weights"] = "synthetic", ["dictionary"] = "synthetic", ["vocoder"] = "synthetic"
+        };
+        evidence.Remove(missing);
+        var record = new { state = "reviewed", singer_id = "fixture", revision = "1",
+            manifest_sha256 = "synthetic", development = true, commercial = false, evidence };
+        var recordPath = Path.Combine(root, "review.json");
+        await File.WriteAllTextAsync(recordPath, System.Text.Json.JsonSerializer.Serialize(record), CT);
+        var singer = new SvsSinger("fixture", "1", root, "synthetic", true, false, recordPath);
+        var engine = new DiffSingerEngine(Path.Combine(root, "absent-python"), Path.Combine(root, "absent-worker"));
+        var request = new SvsRenderRequest([], singer, 0, Path.Combine(root, "render.wav"));
+        var error = await Assert.ThrowsAsync<SvsException>(() => engine.RenderAsync(request, CT));
+        Assert.Equal("SVS_LICENSE_DENIED", error.Code);
+        Assert.False(File.Exists(request.OutputPath));
+    }
+
     public void Dispose()=>Directory.Delete(root,recursive:true);
 }

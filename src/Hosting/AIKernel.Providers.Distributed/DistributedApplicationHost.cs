@@ -17,6 +17,14 @@ using ModelContextProtocol.Protocol;
 
 namespace AIKernel.Providers.Distributed;
 
+/// <summary>Hosts authenticated application routes and MCP tools on a shared listener and exports connection details for clients.</summary>
+/// <param name="options">Binding, advertisement, service identity, and connection-file settings.</param>
+/// <param name="credentials">Server identity and client credential source for connection exports.</param>
+/// <param name="validator">Validator that resolves bearer tokens to caller scopes.</param>
+/// <param name="descriptors">Writer used for exported connection files.</param>
+/// <param name="endpoints">Application providers supplying HTTP routes and invocation handlers.</param>
+/// <param name="tools">Providers supplying MCP discovery descriptors and call handlers.</param>
+/// <param name="logger">Optional logger for the hosting adapter.</param>
 public sealed class DistributedApplicationHost(DistributedHostOptions options, IApplicationIdentity credentials,
     IRequestTokenValidator validator, IConnectionDescriptorProvider descriptors,
     IEnumerable<IApiEndpointProvider> endpoints, IEnumerable<IMcpToolProvider> tools,
@@ -26,6 +34,7 @@ public sealed class DistributedApplicationHost(DistributedHostOptions options, I
     private readonly SemaphoreSlim lifecycle = new(1);
     private static readonly object IdentityKey = new();
 
+    /// <summary>Starts the HTTP and MCP listener using the configured bind address and records the actual bound address.</summary>
     public async Task StartAsync(CancellationToken cancellationToken = default)
     {
         await lifecycle.WaitAsync(cancellationToken);
@@ -133,6 +142,7 @@ public sealed class DistributedApplicationHost(DistributedHostOptions options, I
             address.AbsoluteUri.TrimEnd('/'), new Uri(address, "mcp").AbsoluteUri, await credentials.GetClientTokenAsync(ct)));
     }
 
+    /// <summary>Writes the advertised API and MCP addresses with the client token; requires a running listener.</summary>
     public async Task ExportConnectionAsync(CancellationToken cancellationToken = default)
     {
         await lifecycle.WaitAsync(cancellationToken);
@@ -213,6 +223,7 @@ public sealed class DistributedApplicationHost(DistributedHostOptions options, I
         _ => throw new InvalidOperationException("Unsupported endpoint path.")
     };
 
+    /// <summary>Stops and disposes the running web application and clears its listening address.</summary>
     public async Task StopAsync(CancellationToken cancellationToken = default)
     {
         await lifecycle.WaitAsync(cancellationToken);
@@ -227,5 +238,6 @@ public sealed class DistributedApplicationHost(DistributedHostOptions options, I
         finally { lifecycle.Release(); }
     }
 
+    /// <summary>Stops the host and asynchronously disposes the running web application.</summary>
     public async ValueTask DisposeAsync() => await StopAsync();
 }

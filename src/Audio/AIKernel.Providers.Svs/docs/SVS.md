@@ -31,3 +31,5 @@ The host-owned approval file is checked on registration, at render time and befo
 ```json
 {"state":"reviewed","singer_id":"<singer>","revision":"<immutable revision>","manifest_sha256":"<64 hex digits>","development":true,"commercial":false,"evidence":{"weights":"<review record>","dictionary":"<review record>","vocoder":"<review record>"}}
 ```
+
+The engine interface is provided by AIKernel.Abstractions. SvsException reports provider errors and is defined in AIKernel.Providers.Svs. The request, result, note and singer records are provided by AIKernel.Dtos. Existing callers and engine implementations keep the AIKernel.Providers.Svs namespace. The provider forwards the original CLR type names. Both the capability entry point and the built-in renderer require a reviewed singer registration covering the weights, dictionary and vocoder.

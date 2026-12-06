@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <PackageVersion>0.4.0</PackageVersion>
+    <PackageValidationBaselineVersion />
+    <Description>Read versioned scene assets and observe authenticated renderer sessions.</Description>
+    <PackageReadmeFile>SCENE.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AIKernel.Contracts.SceneControl" Version="[0.4.0]" />
+    <None Update="SCENE.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

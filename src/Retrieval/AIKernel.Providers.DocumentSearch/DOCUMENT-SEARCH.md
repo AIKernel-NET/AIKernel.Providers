@@ -27,3 +27,15 @@ For CTG, the host can compare the returned source and document digest with an ap
 [Published-scope retrieval / 番組・人物・公開版の指定](SCOPED-SEARCH.md)
 
 [Build a searchable knowledge database from your documents](https://github.com/AIKernel-NET/AIKernel.NET/blob/dev/docs/tutorials/local-knowledge-db.md)
+
+## Search a Monolith knowledge index
+
+Construct a `MonolithRagSearchProvider` for each index the host authorizes. Pass a dedicated authenticated `HttpClient` with automatic redirects disabled, a server root ending in a slash, and the index ID. The host owns caller authorization.
+
+```csharp
+IRagSearchProvider knowledge = new MonolithRagSearchProvider(
+    client, new Uri("http://127.0.0.1:8080/"), "handbook");
+var excerpts = await knowledge.SearchAsync("retention", topK: 3, cancellationToken);
+```
+
+Each source identifies the index, document and chunk. An optional original source is available in `Metadata["document_source"]`. The excerpt hash covers the UTF-8 bytes returned by Monolith. Use the folder provider when checking an original file's SHA-256. Each request accepts up to ten hits and reads the current index.

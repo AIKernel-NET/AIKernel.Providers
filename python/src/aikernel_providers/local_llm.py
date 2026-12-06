@@ -17,7 +17,7 @@ class LocalLlmCapability:
     """
 
     provider_id: str
-    runtime: str = "ollama"
+    runtime: str = "aikernel-bonsai"
 
     def to_contract(self) -> CapabilityContract:
         """[EN] Create the managed capability descriptor.

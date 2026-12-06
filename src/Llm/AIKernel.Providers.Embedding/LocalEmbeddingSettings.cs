@@ -26,12 +26,16 @@ public sealed record LocalEmbeddingSettings
     /// <summary>[EN] Default for per-request retrieval purpose. [JA] 検索用途を指定しない場合の既定値。</summary>
     public EmbeddingPurpose DefaultPurpose { get; init; } = EmbeddingPurpose.Query;
 
+    /// <summary>Optional CUDA ordinal. CPU is the default. An explicit GPU needs a CUDA-enabled ONNX Runtime.</summary>
+    public int? CudaDeviceOrdinal { get; init; }
+
     internal void Validate()
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(MaxBatchSize);
         ArgumentOutOfRangeException.ThrowIfLessThan(MaxTokens, 1);
         ArgumentOutOfRangeException.ThrowIfGreaterThan(MaxTokens, E5Model.ContextLength);
         ArgumentOutOfRangeException.ThrowIfNegative(CpuThreads);
+        if (CudaDeviceOrdinal < 0) throw new ArgumentOutOfRangeException(nameof(CudaDeviceOrdinal));
         ArgumentOutOfRangeException.ThrowIfGreaterThan((long)MaxBatchSize * MaxTokens * E5Model.Dimensions, Array.MaxLength);
         if (MaxRequestBytes is <= 0)
             throw new ArgumentOutOfRangeException(nameof(MaxRequestBytes));

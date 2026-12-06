@@ -10,7 +10,7 @@
     <PackageReference Include="xunit.v3" Version="3.2.2" />
     <ProjectReference Include="../../../src/Retrieval/AIKernel.Providers.DocumentSearch/AIKernel.Providers.DocumentSearch.csproj"
         Condition="'$(DocumentSearchPackageVersion)' == ''" />
-    <PackageReference Include="AIKernel.Providers.DocumentSearch" Version="[$(DocumentSearchPackageVersion)]"
+    <PackageReference Include="AIKernel.Providers.DocumentSearch" Version="[0.4.0]"
         Condition="'$(DocumentSearchPackageVersion)' != ''" />
   </ItemGroup>
 </Project>

@@ -44,6 +44,9 @@
   <Folder Name="/src/Pipeline/">
     <Project Path="src/Pipeline/DynamicPipelineCompilerProvider/DynamicPipelineCompilerProvider.csproj" />
   </Folder>
+  <Folder Name="/src/Packages/">
+    <Project Path="src/Packages/AIKernel.Providers.PackageSources/AIKernel.Providers.PackageSources.csproj" />
+  </Folder>
   <Folder Name="/src/Perception/">
     <Project Path="src/Perception/AIKernel.Providers.Perception/AIKernel.Providers.Perception.csproj" />
   </Folder>
@@ -53,10 +56,15 @@
   <Folder Name="/src/Retrieval/">
     <Project Path="src/Retrieval/AIKernel.Providers.DocumentSearch/AIKernel.Providers.DocumentSearch.csproj" />
   </Folder>
+  <Folder Name="/src/Scene/">
+    <Project Path="src/Scene/AIKernel.Providers.SceneControl/AIKernel.Providers.SceneControl.csproj" />
+  </Folder>
   <Folder Name="/src/Standard/">
     <Project Path="src/Standard/AIKernel.Providers.Standard/AIKernel.Providers.Standard.csproj" />
   </Folder>
-  <Folder Name="/tests/" />
+  <Folder Name="/tests/">
+    <Project Path="tests/AIKernel.Providers.SceneControl.Tests/AIKernel.Providers.SceneControl.Tests.csproj" />
+  </Folder>
   <Folder Name="/tests/Hosting/">
     <Project Path="tests/Hosting/AIKernel.Providers.Distributed.Tests/AIKernel.Providers.Distributed.Tests.csproj" />
   </Folder>

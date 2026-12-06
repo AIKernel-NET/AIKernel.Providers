@@ -10,7 +10,7 @@ using OnnxRuntimeException = Microsoft.ML.OnnxRuntime.OnnxRuntimeException;
 
 namespace AIKernel.Providers.Embedding;
 
-/// <summary>[EN] Local CPU multilingual E5 embedding provider. [JA] CPUで動作するローカル多言語E5埋め込みProvider。</summary>
+/// <summary>[EN] Local multilingual E5 provider, with CPU execution by default. [JA] CPUを既定とするローカル多言語E5埋め込みProvider。</summary>
 public sealed class LocalEmbeddingProvider : IMultimodalEmbeddingProvider, IAsyncDisposable
 {
     private const string LocalId = "embedding.local";
@@ -79,7 +79,7 @@ public sealed class LocalEmbeddingProvider : IMultimodalEmbeddingProvider, IAsyn
             Kind = ProviderKind.Embedding,
             ModelIds = available ? ModelIds : [],
             InputModalities = [ProviderModality.Text],
-            ExecutionTargets = [ExecutionTarget.Cpu],
+            ExecutionTargets = [settings.CudaDeviceOrdinal.HasValue ? ExecutionTarget.Cuda : ExecutionTarget.Cpu],
             Modes = ExecutionMode.Single | ExecutionMode.Batch,
             Precisions = ["FP32"],
             Memory = new() { WorkingSetBytes = 3L * E5Model.WeightsBytes + 4 * attentionBytes + 8 * tensorBytes, Basis = "estimated" },
@@ -116,10 +116,10 @@ public sealed class LocalEmbeddingProvider : IMultimodalEmbeddingProvider, IAsyn
                 return;
             try
             {
-                var loaded = await Task.Run(() => new E5Model(modelDirectory, settings.CpuThreads)).ConfigureAwait(false);
+                var loaded = await Task.Run(() => new E5Model(modelDirectory, settings.CpuThreads, settings.CudaDeviceOrdinal)).ConfigureAwait(false);
                 Volatile.Write(ref model, loaded);
             }
-            catch (Exception exception) when (exception is IOException or InvalidDataException or UnauthorizedAccessException or OnnxRuntimeException or FormatException)
+            catch (Exception exception) when (exception is IOException or InvalidDataException or UnauthorizedAccessException or OnnxRuntimeException or FormatException or DllNotFoundException or EntryPointNotFoundException)
             {
                 throw E5Model.Error(ProviderErrorCodes.ExecutionFailed, "The pinned embedding files could not be loaded or verified.");
             }

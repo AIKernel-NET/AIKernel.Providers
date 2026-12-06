@@ -6,8 +6,10 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace AIKernel.Providers.Distributed;
 
+/// <summary>Registers the hosting, credential, profile, and heartbeat services used by a distributed application.</summary>
 public static class DistributedServiceExtensions
 {
+    /// <summary>Adds the distributed host and its connection services to the collection using the supplied options and optional credential source.</summary>
     public static IServiceCollection AddDistributedApplicationProvider(this IServiceCollection services, DistributedHostOptions options,
         ISecureCredentialProvider? credentials = null)
     {

@@ -193,11 +193,8 @@ def test_local_llm_capability_contract_calls_managed_mapper():
 
     assert contract.capability_id == "local-llm"
     assert contract.invocation_mode == "AssemblyReference"
-    assert contract.provided_operations == (
-        "chat.local",
-        "embedding.local",
-    )
-    assert contract.metadata["runtime"] == "ollama"
+    assert contract.provided_operations == ("chat.local",)
+    assert contract.metadata["runtime"] == "aikernel-bonsai"
 
 
 def test_provider_assembly_manifest_names():
@@ -266,8 +263,9 @@ def test_public_settings_wrappers_cover_provider_metadata():
     assert cuda.to_metadata()["abi_version"] == "1"
     assert pipeline.dsl_schema_version == "0.2"
     assert pipeline.to_metadata()["dsl_schema_uri"] == "rom://providers/dynamic-pipeline/schema.json"
-    assert local_llm.runtime == "ollama"
-    assert local_llm.to_metadata()["runtime_uri"] == "ollama://localhost"
+    assert local_llm.runtime == "aikernel-bonsai"
+    assert local_llm.runtime_uri is None
+    assert "runtime_uri" not in local_llm.to_metadata()
 
 
 def test_microsoft_ai_additional_public_wrappers_resolve_managed_surface():

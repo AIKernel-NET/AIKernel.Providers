@@ -3,8 +3,11 @@ namespace AIKernel.Providers.Reranker;
 /// <summary>[EN] Developer settings applied when creating a reranker instance. [JA] 再順位付けインスタンスの生成時に適用する開発者設定。</summary>
 public sealed record LocalRerankerSettings
 {
-    /// <summary>[EN] Directory containing the pinned model files, or null when unregistered. [JA] 固定版モデルの配置先。未登録の場合はnull。</summary>
+    /// <summary>[EN] Optional restriction on the approved snapshot directory. [JA] 承認済みモデルの配置先を制限する任意設定。</summary>
     public string? ModelDirectory { get; init; }
+
+    /// <summary>[EN] Operator-owned standard model registration root. [JA] 運用者が管理する標準モデル登録ルート。</summary>
+    public string? RegistrationRoot { get; init; }
 
     /// <summary>[EN] Maximum candidates per request. [JA] リクエストあたりの最大候補数。</summary>
     public int MaxCandidates { get; init; } = 16;

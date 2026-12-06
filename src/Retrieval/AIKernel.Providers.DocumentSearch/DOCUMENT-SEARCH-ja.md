@@ -29,3 +29,15 @@ foreach (var hit in hits)
 [Published-scope retrieval / 番組・人物・公開版の指定](SCOPED-SEARCH.md)
 
 [手元の資料からナレッジDBを作る](https://github.com/AIKernel-NET/AIKernel.NET/blob/dev/docs/tutorials/local-knowledge-db-jp.md)
+
+## Monolith の知識 DB を検索する
+
+ホストが検索を許可した索引ごとに `MonolithRagSearchProvider` を生成すると、同じ `IRagSearchProvider` から既存の Monolith の検索 API を利用できます。呼び出し側の認可はホストが担当します。資格情報を設定し、自動リダイレクトを無効にした専用の `HttpClient` を渡してください。
+
+```csharp
+IRagSearchProvider knowledge = new MonolithRagSearchProvider(
+    client, new Uri("http://127.0.0.1:8080/"), "handbook");
+var excerpts = await knowledge.SearchAsync("保持期間", topK: 3, cancellationToken);
+```
+
+`Source` は索引・文書 ID・チャンク番号の組です。登録時の出典がある場合は `Metadata["document_source"]` から取得できます。`excerpt_sha256` は受信した抜粋の UTF-8 バイト列を照合する値です。元ファイルの照合にはフォルダー検索が返す `document_sha256` を利用します。1 回の検索は最大 10 件で、削除や権限エラーは Monolith の応答に従います。

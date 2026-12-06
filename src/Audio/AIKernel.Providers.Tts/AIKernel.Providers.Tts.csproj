@@ -2,26 +2,27 @@
   <PropertyGroup>
     <Title>AIKernel.Providers.Tts</Title>
     <PackageId>AIKernel.Providers.Tts</PackageId>
-    <PackageVersion>0.3.0</PackageVersion>
+    <PackageVersion>0.4.0</PackageVersion>
     <Version>$(PackageVersion)</Version>
-    <AssemblyVersion>0.1.4.0</AssemblyVersion>
-    <FileVersion>0.3.0.0</FileVersion>
+    <AssemblyVersion>0.4.0.0</AssemblyVersion>
+    <FileVersion>0.4.0.0</FileVersion>
     <InformationalVersion>$(PackageVersion)</InformationalVersion>
     <PackageValidationBaselineVersion />
     <PackageReadmeFile>TTS.md</PackageReadmeFile>
     <PackageTags>aikernel;provider;tts;kokoro;audio;wav</PackageTags>
-    <Description>AIKernel 0.3.0 capability adapter for an externally provisioned text-to-speech engine.</Description>
-    <PackageReleaseNotes>Uses the pinned AIKernel 0.3.0 dependency set. Adds revision selection, verified synthesis provenance and pluggable engines.</PackageReleaseNotes>
+    <Description>AIKernel 0.4.0 capability adapter for an externally provisioned text-to-speech engine.</Description>
+    <PackageReleaseNotes>Uses the pinned AIKernel 0.4.0 dependency set. Adds revision selection, verified synthesis provenance and pluggable engines.</PackageReleaseNotes>
     <TtsContractPackageVersion Condition="'$(TtsContractPackageVersion)' == ''">[0.3.0]</TtsContractPackageVersion>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="AIKernel.Abstractions" Version="[0.3.0]" />
-    <PackageReference Include="AIKernel.Dtos" Version="[0.3.0]" />
-    <PackageReference Include="AIKernel.Enums" Version="[0.3.0]" />
+    <PackageReference Include="AIKernel.Abstractions" Version="[0.4.0]" />
+    <PackageReference Include="AIKernel.Dtos" Version="[0.4.0]" />
+    <PackageReference Include="AIKernel.Enums" Version="[0.4.0]" />
     <None Update="tts.provider.json" CopyToOutputDirectory="PreserveNewest" Pack="true" PackagePath="providers/" />
     <None Update="tts.settings.example.json" Pack="true" PackagePath="providers/" />
     <None Update="docs/TTS.md" Pack="true" PackagePath="TTS.md" />
     <None Update="docs/TTS.ja.md" Pack="true" PackagePath="TTS.ja.md" />
+    <None Update="voicevox/*.py;voicevox/*.json;voicevox/README.md" Pack="true" PackagePath="runtime/voicevox/%(Filename)%(Extension)" />
     <None Update="samples/kokoro_http.py" Pack="true" PackagePath="samples/kokoro_http.py" />
   </ItemGroup>
 </Project>

@@ -1,13 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageReleaseNotes>The 0.3.1 base was finalized before the 0.3.0 integration wave. Hosts authenticated HTTP and MCP Streamable HTTP services with independent profiles.</PackageReleaseNotes>
+    <PackageReleaseNotes>Hosts authenticated HTTP and MCP Streamable HTTP services with independent profiles.</PackageReleaseNotes>
     <PackageId>AIKernel.Providers.Distributed</PackageId>
     <Description>Authenticated HTTP and MCP application hosting and multi-server connections for AIKernel.</Description>
-    <PackageVersion>0.3.1</PackageVersion>
+    <PackageVersion>0.4.0</PackageVersion>
     <Version>$(PackageVersion)</Version>
-    <FileVersion>0.3.1.0</FileVersion>
+    <FileVersion>0.4.0.0</FileVersion>
     <InformationalVersion>$(PackageVersion)</InformationalVersion>
-    <DistributedContractVersion>[0.3.0]</DistributedContractVersion>
+    <DistributedContractVersion>[0.4.0]</DistributedContractVersion>
     <PackageValidationBaselineVersion>0.1.4</PackageValidationBaselineVersion>
   </PropertyGroup>
   <ItemGroup>

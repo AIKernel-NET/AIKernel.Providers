@@ -1,0 +1,23 @@
+[
+  {
+    "modelId": "VOICEVOX/0-zundamon-normal",
+    "revision": "0.16.2",
+    "source": "https://github.com/VOICEVOX/voicevox_vvm/releases/tag/0.16.2",
+    "profileOnly": false,
+    "rom": {
+      "Metadata": {
+        "family": "voicevox-talk",
+        "styleId": 3,
+        "credit": "VOICEVOX:ずんだもん",
+        "terms": "https://voicevox.hiroshiba.jp/term/"
+      }
+    },
+    "files": {
+      "0.vvm": {
+        "size": 58214379,
+        "sha256": "917e592cae92a02fb7668bd9e168df4e39c8ab2f5302c2be71906c70ec4e2df2"
+      }
+    },
+    "profileSha256": "d7303ff2b7db944530bdba12f0b05aaeddcb1747714b41e7cdcc40e3e5060e94"
+  }
+]

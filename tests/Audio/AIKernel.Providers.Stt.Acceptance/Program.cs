@@ -36,6 +36,7 @@ var settings = configuration.GetRequiredSection("SpeechRecognition").Get<LocalSp
 Require(settings.CpuThreads == 4 && settings.MaxAudioDuration == TimeSpan.FromMinutes(10), "Settings did not bind.");
 await using var unregistered = new LocalSpeechRecognitionProvider(new()
 {
+    RegistrationRoot = Path.Combine(fixtures, "intentionally-unregistered"),
     MaxAudioDuration = TimeSpan.FromSeconds(3),
     MaxRequestBytes = 8_192,
     CpuThreads = 1
@@ -58,7 +59,7 @@ var descriptor = provider.GetCapabilityDescriptor();
 var extension = (SpeechRecognitionCapabilityExtension)descriptor.Extension!;
 Require(await provider.IsAvailableAsync() && descriptor.ProviderId == "asr.local" &&
     descriptor.ModelIds.Count == 1 && descriptor.Kind == ProviderKind.SpeechRecognition &&
-    descriptor.Modes == ExecutionMode.Single && descriptor.ExecutionTargets.SequenceEqual(new[] { ExecutionTarget.Cpu }) &&
+    descriptor.Modes == (ExecutionMode.Single | ExecutionMode.Streaming) && descriptor.ExecutionTargets.SequenceEqual(new[] { ExecutionTarget.Cpu }) &&
     descriptor.Limits.MaxRequestBytes == settings.MaxRequestBytes && extension.MaxAudioDuration == settings.MaxAudioDuration &&
     extension.Languages.SequenceEqual(new[] { "ja", "en" }) && extension.SupportsLanguageDetection &&
     extension.TimestampGranularities.Contains(TimestampGranularity.Segment), "Unexpected descriptor.");
@@ -173,6 +174,7 @@ if (!quick)
     };
 }
 
+await StreamingAcceptance.RunAsync(local, fixtures);
 long peak = Peak();
 await provider.ShutdownAsync();
 Require(!await provider.IsAvailableAsync() && provider.GetCapabilityDescriptor().ModelIds.Count == 0, "Shutdown did not unregister the model.");

@@ -6,6 +6,10 @@
 
 Download [onnx/model.onnx](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/blob/1427fd652930e4ba29e8149678df786c240d8825/onnx/model.onnx) and [tokenizer.json](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/blob/1427fd652930e4ba29e8149678df786c240d8825/tokenizer.json) from revision `1427fd652930e4ba29e8149678df786c240d8825`. Put both files in `ModelDirectory` as `model.onnx` and `tokenizer.json`. The provider verifies the SHA-256 of both files on initialization.
 
+## Local registration
+
+Set `RegistrationRoot` or `AIKERNEL_STANDARD_MODEL_CONFIG_ROOT` to the operator-owned standard model registry. `ModelDirectory` can restrict which approved snapshot is usable. With the Monolith StandardModels directory on `PYTHONPATH`, run `python reranker_register.py verify --config-root ROOT --snapshot MODEL_DIR`. After operator approval, run `python reranker_register.py approve --config-root ROOT`. Approval uses Python onnxruntime (CPU), tokenizers and NumPy to check relevant and irrelevant answers in Japanese and English. The package ships the registrar in `runtime/registration/`. Use `revoke --config-root ROOT` to disable new requests. The .NET inference path uses its packaged dependencies.
+
 Model files are distributed separately under [Apache-2.0](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1). When redistributing model files, include the license text and follow the applicable attribution and modification notice requirements.
 
 ## Configuration and use
